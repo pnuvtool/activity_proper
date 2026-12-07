@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101126">
+<title>The Crown of Every Voice</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d20;--panel:#171a31;--panel2:#202440;--line:#ffffff20;--gold:#e8c879;--gold2:#f8e7b8;--text:#faf9f5;--muted:#b5b8ca;--pink:#e8a7c3;--green:#9bd9b8;--red:#f09aa2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:"DM Sans",sans-serif;background:radial-gradient(ellipse at 12% 5%,#312a58 0,transparent 38%),radial-gradient(ellipse at 90% 90%,#233c56 0,transparent 38%),var(--bg)}
+button,input,textarea,select{font:inherit}button{cursor:pointer;transition:.2s transform,.2s filter,.2s background}button:hover{transform:translateY(-2px);filter:brightness(1.1)}button:active{transform:scale(.97)}.hidden{display:none!important}
+.shell{width:min(1160px,calc(100% - 28px));margin:auto;padding:22px 0 55px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.07em}.brandmark{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;color:#211a2a;background:linear-gradient(135deg,#fff0c7,var(--gold));font-size:24px;box-shadow:0 8px 30px #e8c87935}.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--gold)}.hero{text-align:center;padding:38px 12px 30px;animation:rise .65s both}.hero h1{font:800 clamp(38px,7vw,76px)/1.04 "Playfair Display",serif;max-width:850px;margin:16px auto;background:linear-gradient(110deg,#fff,#f8e7b8,#e8a7c3);color:transparent;background-clip:text}.hero p{max-width:680px;margin:auto;color:var(--muted);line-height:1.7}.crown{font-size:48px;animation:float 2.3s ease-in-out infinite}
+.panel{background:#ffffff0c;border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(16px);box-shadow:0 18px 55px #0003;animation:rise .45s both}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.group-card{min-height:155px;text-align:left;padding:20px;color:var(--text);border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#ffffff15,#ffffff06);position:relative;overflow:hidden;animation:rise .5s both}.group-card:after{content:"✦";position:absolute;right:14px;bottom:-25px;font-size:85px;color:#e8c87918}.group-card strong{display:block;font-size:21px;margin:10px 0 5px}.group-card small{color:var(--muted)}.group-card:hover{border-color:#e8c87999;box-shadow:0 12px 35px #0004}
+.primary,.gold,.secondary,.danger{border:0;border-radius:12px;padding:12px 17px;font-weight:800}.primary,.gold{background:linear-gradient(135deg,#f8e7b8,var(--gold));color:#211a2a}.secondary{background:#ffffff12;border:1px solid var(--line);color:var(--text)}.danger{background:#9e4359;color:white}.full{width:100%}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.section{margin-top:18px}h2{font:700 29px "Playfair Display",serif;margin:8px 0}h3{margin:0 0 10px}.muted{color:var(--muted);line-height:1.65}.badge{display:inline-block;border:1px solid #e8c87955;background:#e8c87917;color:var(--gold2);border-radius:100px;padding:7px 11px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+label{display:block;color:var(--muted);font-size:13px;font-weight:700;margin:14px 0 7px}input,textarea,select{width:100%;background:#090c1b;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px 13px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e8c87920}textarea{min-height:100px;resize:vertical;line-height:1.55}
+.scenario{padding:22px;border-radius:18px;border:1px solid #e8c87955;background:linear-gradient(130deg,#e8c87915,#ffffff05);font-size:16px;line-height:1.8;white-space:pre-wrap}.question{padding:21px;border-radius:17px;background:#ffffff0d;border:1px solid var(--line);margin-top:12px;animation:pop .35s both}.qtag{font-size:11px;color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:.12em}.qtext{font-size:clamp(18px,3vw,25px);line-height:1.5;margin-top:10px}.timer{font-size:clamp(38px,8vw,64px);font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums}.member-grid{display:flex;gap:9px;flex-wrap:wrap}.member{min-width:92px;padding:12px 10px;text-align:center;border-radius:14px;background:#ffffff0b;border:1px solid var(--line);animation:pop .3s both}.member .avatar{font-size:27px;display:block;margin-bottom:5px}.member.selected{border-color:var(--gold);background:#e8c87920;box-shadow:0 0 24px #e8c87920}
+.modal-bg{position:fixed;z-index:20;inset:0;background:#050713d9;backdrop-filter:blur(12px);display:grid;place-items:center;padding:16px;animation:fade .2s}.modal{width:min(540px,100%);max-height:90vh;overflow:auto;background:#191c33;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 25px 100px #0009;animation:pop .3s}.toast{position:fixed;z-index:40;bottom:20px;left:50%;transform:translateX(-50%);background:#f8e7b8;color:#211a2a;border-radius:12px;padding:12px 17px;font-weight:800;box-shadow:0 10px 30px #0006;max-width:90%;text-align:center}
+.balloon-stage{min-height:210px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:18px;background:radial-gradient(circle,#e8c87918,transparent 68%)}.balloon{font-size:75px;filter:drop-shadow(0 10px 20px #e8a7c355);animation:float 1.4s ease-in-out infinite}.balloon.pass{animation:pass .55s ease-in-out infinite alternate}.balloon.burst{animation:burst .35s forwards}
+.qr{display:inline-block;padding:12px;background:white;border-radius:12px}.qr img,.qr canvas{display:block}.statusline{font-size:12px;color:var(--muted)}.footer{text-align:center;color:#81869e;font-size:12px;margin-top:35px}
+@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(4deg)}}@keyframes pass{from{transform:translateX(-100px) rotate(-18deg)}to{transform:translateX(100px) rotate(18deg)}}@keyframes burst{to{transform:scale(2.1);opacity:0}}
+@media(max-width:600px){.shell{width:calc(100% - 20px);padding-top:15px}.panel{padding:17px}.hero{padding-top:25px}.scenario{font-size:15px;padding:17px}.question{padding:17px}.top{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="brandmark">♛</div><div>THE CROWN<div class="eyebrow">OF EVERY VOICE</div></div></div>
+ <div class="row"><span id="connection" class="statusline">Connecting…</span><button class="secondary" onclick="goHome()">Home</button></div>
+</header>
+
+<main id="home">
+ <section class="hero"><div class="crown">♛</div><div class="eyebrow">A celebration of every learner</div><h1>The Crown of Every Voice</h1><p>Every voice matters. Every story belongs. Discover how respect, fairness, and understanding shape a learning community where everyone belongs.</p><div style="margin-top:22px"><button class="gold" onclick="show('login')">Moderator Dashboard</button></div></section>
+ <section class="panel section"><div class="row between"><div><div class="eyebrow">Your assigned room</div><h2>Choose your group</h2><p class="muted">Scan your group's QR code or choose your assigned room.</p></div><span class="badge">Six group rooms</span></div><div id="groupCards" class="grid"></div></section>
+</main>
+
+<section id="entry" class="panel hidden"><div class="eyebrow">Private group access</div><h2 id="entryTitle">Enter your room</h2><p class="muted">Enter the access code provided by your moderator.</p><label>Student access code</label><input id="studentCode" type="password" autocomplete="off" placeholder="Access code"><button class="primary full" style="margin-top:15px" onclick="joinRoom()">Enter room</button><button class="secondary full" style="margin-top:9px" onclick="goHome()">Back</button></section>
+
+<section id="student" class="hidden">
+ <div class="row between"><div><div class="eyebrow">Private group room</div><h2 id="roomName">Group</h2></div><span id="roundStatus" class="badge">Waiting</span></div>
+ <div class="panel section"><div class="row between"><h3>Our group</h3><span class="muted" id="memberCount"></span></div><div id="members" class="member-grid"></div><p class="muted" id="speakerLabel">No speaker selected yet.</p></div>
+ <div class="panel section"><div class="eyebrow">Your group's challenge</div><h2>Situation</h2><div id="scenario" class="scenario"></div></div>
+ <div class="panel section"><div class="row between"><div><div class="eyebrow">Live discussion</div><h2>Question</h2></div><div id="studentTimer" class="timer">02:00</div></div><div id="question" class="question"><div class="muted">Waiting for the moderator to begin.</div></div></div>
+ <div class="panel section"><div class="row between"><div><div class="eyebrow">Interactive activity</div><h2>Pass the Balloon</h2></div><span class="badge">Group activity</span></div><p class="muted">The balloon moves while the music plays. When it stops, a group member is selected to respond.</p><div class="balloon-stage"><div id="balloon" class="balloon">🎈</div></div><button id="balloonButton" class="gold full" onclick="runBalloon()">Start balloon activity</button><p id="balloonResult" class="muted" style="text-align:center"></p></div>
+ <div class="panel section"><div class="eyebrow">Round progress</div><h3 id="progress">Waiting for the moderator</h3><p class="muted">The moderator controls the official question sequence and timer. Updates appear automatically.</p></div>
+</section>
+
+<section id="login" class="panel hidden"><div class="eyebrow">Restricted access</div><h2>Moderator login</h2><p class="muted">Use the moderator account created in Supabase Authentication.</p><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button class="primary full" style="margin-top:15px" onclick="login()">Sign in</button><button class="secondary full" style="margin-top:9px" onclick="goHome()">Back</button></section>
+
+<section id="admin" class="hidden">
+ <div class="row between"><div><div class="eyebrow">Control center</div><h2>Moderator Dashboard</h2><p class="muted">Changes are saved in Supabase and synchronized to the group room.</p></div><button class="danger" onclick="logout()">Log out</button></div>
+ <div class="panel section"><div class="row between"><h3>Group QR codes</h3><button class="secondary" onclick="renderQR()">Refresh</button></div><div id="qrGrid" class="grid"></div></div>
+ <div class="panel section"><div class="eyebrow">Content editor</div><h3>Edit scenarios and questions</h3><label>Group</label><select id="editGroup" onchange="loadEditor()"></select><label>Group name</label><input id="editName"><label>Scenario</label><textarea id="editScenario"></textarea><label>Discussion questions (one per line)</label><textarea id="editQuestions"></textarea><label>Concept-unlocking prompts (one per line)</label><textarea id="editUnlocks"></textarea><label>Hidden concept (moderator only)</label><input id="editConcept"><button class="gold full" style="margin-top:15px" onclick="saveContent()">Save all group content</button></div>
+ <div class="panel section"><div class="eyebrow">Member roster</div><h3>Edit group members</h3><label>Group</label><select id="memberGroup" onchange="loadMembers()"></select><p class="muted">Enter one member per line. Use the format: Name | Avatar. Example: Alex | ⭐</p><textarea id="memberEditor" placeholder="Student name | ⭐"></textarea><button class="primary full" style="margin-top:12px" onclick="saveMembers()">Save member roster</button></div>
+ <div class="panel section"><div class="eyebrow">Live round controls</div><h3>Control a group's activity</h3><label>Group</label><select id="controlGroup" onchange="refreshControl()"></select><label>Round duration in seconds</label><input id="duration" type="number" min="15" max="1800" value="120"><div class="row" style="margin-top:14px"><button class="primary" onclick="startRound()">Start round</button><button class="secondary" onclick="previousQuestion()">Previous</button><button class="secondary" onclick="nextQuestion()">Next question</button><button class="secondary" onclick="addTime()">+15 sec</button><button class="danger" onclick="finishRound()">Finish</button><button class="secondary" onclick="resetRound()">Reset</button></div><div class="section"><div class="eyebrow">Moderator-only concept</div><h3 id="adminConcept">Choose a group</h3><p id="adminRoundStatus" class="muted"></p><div class="row"><button class="secondary" onclick="adminPickSpeaker()">Pick speaker</button><button class="secondary" onclick="triggerBalloon()">Start balloon for group</button></div></div></div>
+</section>
+<div class="footer">THE CROWN OF EVERY VOICE · Every voice matters.</div>
+</div>
+<div id="modalHost"></div><div id="toastHost"></div>
+
+<script>
+/* ================= CONFIG =================
+   Paste your Supabase Project URL and anon/public key.
+   Never put a service_role key in this file.
+============================================ */
+const SUPABASE_URL = "https://daeobowjwurpnbqguupq.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_LGz3gNKQflv1MB3xFLkooA_YsHDN1SE";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},
+  realtime:{params:{eventsPerSecond:10}}
+});
+const GROUPS=[
+ {slug:"group-1",name:"Group 1",icon:"🌟"},
+ {slug:"group-2",name:"Group 2",icon:"⚖️"},
+ {slug:"group-3",name:"Group 3",icon:"🌈"},
+ {slug:"group-4",name:"Group 4",icon:"🌾"},
+ {slug:"group-5",name:"Group 5",icon:"🛡️"},
+ {slug:"group-6",name:"Group 6",icon:"🤝"}
+];
+let selectedSlug=null, studentToken=null, room=null, roomChannel=null, roomRefreshInterval=null, adminGroups=[], timerInterval=null, audioCtx=null, musicInterval=null, balloonBusy=false, adminGroupContent={};
+
+function $(id){return document.getElementById(id)}
+function escapeHTML(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(s){$("toastHost").innerHTML=`<div class="toast">${escapeHTML(s)}</div>`;setTimeout(()=>$("toastHost").innerHTML="",2800)}
+function show(id){["home","entry","student","login","admin"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")}
+function goHome(){stopRoomRealtime();show("home");history.replaceState({}, "", location.pathname)}
+function stopRoomRealtime(){if(roomChannel){db.removeChannel(roomChannel);roomChannel=null}if(timerInterval){clearInterval(timerInterval);timerInterval=null}if(roomRefreshInterval){clearInterval(roomRefreshInterval);roomRefreshInterval=null}}
+function renderHome(){ $("groupCards").innerHTML=GROUPS.map((g,i)=>`<button class="group-card" style="animation-delay:${i*55}ms" onclick="openEntry('${g.slug}')"><span style="font-size:27px">${g.icon}</span><strong>${g.name}</strong><small>Enter assigned room →</small></button>`).join("")}
+function openEntry(slug){selectedSlug=slug;$("entryTitle").textContent=GROUPS.find(g=>g.slug===slug).name+" access";$("studentCode").value="";show("entry");history.replaceState({}, "", "?group="+encodeURIComponent(slug))}
+function urlForGroup(slug){const u=new URL(location.href);u.search="?group="+encodeURIComponent(slug);return u.toString()}
+function showLogin(){show("login")}
+
+async function joinRoom(){
+ const code=$("studentCode").value.trim();if(!code||!selectedSlug)return toast("Enter the student access code.");
+ try {
+  const {data,error}=await db.rpc("join_group",{p_group_slug:selectedSlug,p_student_code:code});
+  if(error)return toast("Room access error: "+error.message);
+  studentToken=data;await refreshRoom();
+  if(room){show("student");subscribeRoom();toast("You are in your group room.");}
+ } catch(e) { toast("Cannot reach Supabase: "+(e?.message||String(e))); console.error("joinRoom failed",e); }
+}
+async function refreshRoom(){
+ if(!studentToken)return;
+ const {data,error}=await db.rpc("student_room_state",{p_token:studentToken});
+ if(error){toast("Room session expired. Please enter again.");studentToken=null;stopRoomRealtime();show("home");return}
+ room=data;renderRoom();
+}
+function subscribeRoom(){
+ if(roomChannel)db.removeChannel(roomChannel);
+ const groupId=room?.group?.id;if(!groupId)return;
+ roomChannel=db.channel("room-updates-"+groupId)
+ .on("postgres_changes",{event:"*",schema:"public",table:"group_rounds",filter:"group_id=eq."+groupId},()=>refreshRoom())
+ .subscribe(status=>{if(status==="SUBSCRIBED")$("connection").textContent="Live connection";});
+ // Realtime is used for round changes; a light fallback refresh also catches content edits.
+ if(roomRefreshInterval)clearInterval(roomRefreshInterval);
+ roomRefreshInterval=setInterval(()=>{if(studentToken&&!$("student").classList.contains("hidden"))refreshRoom()},5000);
+}
+function renderRoom(){
+ if(!room)return;
+ const g=room.group,c=room.content||{},r=room.round||{},members=room.members||[];
+ $("roomName").textContent=g.name;$("roundStatus").textContent=r.status||"waiting";
+ $("scenario").textContent=c.scenario||"The moderator has not added a situation yet.";
+ $("memberCount").textContent=members.length+" members";
+ $("members").innerHTML=members.map(m=>`<div class="member ${m.id===r.current_speaker_id?"selected":""}"><span class="avatar">${escapeHTML(m.avatar||"⭐")}</span><strong>${escapeHTML(m.name)}</strong></div>`).join("");
+ const selected=members.find(m=>m.id===r.current_speaker_id);
+ $("speakerLabel").textContent=selected?"Selected speaker: "+selected.name:"No speaker selected yet.";
+ const qs=[...(c.discussion_questions||[]),...(c.unlock_steps||[])],i=Number(r.current_step||0),host=$("question");
+ if(r.status==="waiting")host.innerHTML='<div class="muted">Waiting for the moderator to begin.</div>';
+ else if(r.status==="finished")host.innerHTML='<div class="eyebrow">Round completed</div><h3>Thank you for sharing your voice!</h3>';
+ else if(qs[i]!==undefined){const d=i>=(c.discussion_questions||[]).length;const num=d?i-(c.discussion_questions||[]).length+1:i+1;host.innerHTML=`<div class="qtag">${d?"Concept discovery":"Discussion question"} ${num}</div><div class="qtext">${escapeHTML(qs[i])}</div>`}
+ else host.innerHTML="<h3>All questions have been displayed.</h3>";
+ $("progress").textContent=r.status==="finished"?"Group round completed":r.status==="active"?"Your group is in progress":"Waiting for the moderator";
+ renderTimer(r);
+ if(r.balloon_active&&!balloonBusy){$("balloon").classList.add("pass")}
+ else if(!r.balloon_active){$("balloon").classList.remove("pass")}
+}
+function renderTimer(r){
+ if(timerInterval)clearInterval(timerInterval);
+ const update=()=>{
+  let n=Number(r.timer_seconds||120);
+  if(r.timer_ends_at&&r.status==="active")n=Math.max(0,Math.ceil((new Date(r.timer_ends_at).getTime()-Date.now())/1000));
+  $("studentTimer").textContent=String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+  $("studentTimer").style.color=n<=0?"var(--red)":"var(--gold2)";
+ };
+ update();timerInterval=setInterval(update,300);
+}
+async function studentPickSpeaker(){
+ const {data,error}=await db.rpc("pick_speaker",{p_token:studentToken});
+ if(error)return toast(error.message);toast("Selected: "+data.name);await refreshRoom();
+}
+function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}
+function tone(freq,duration=.22,type="sine",vol=.05){const c=getAudio(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration)}
+function musicStart(){const notes=[392,440,523,587,523,440,392,330];let i=0;musicInterval=setInterval(()=>tone(notes[i++%notes.length],.3,"triangle",.045),300)}
+function musicStop(){if(musicInterval)clearInterval(musicInterval);musicInterval=null}
+async function runBalloon(){
+ if(balloonBusy)return;balloonBusy=true;
+ $("balloonButton").disabled=true;$("balloonButton").textContent="Passing the balloon…";$("balloonResult").textContent="Keep passing!";
+ $("balloon").classList.add("pass");musicStart();
+ const duration=4200+Math.random()*3500;
+ setTimeout(async()=>{
+  musicStop();$("balloon").classList.remove("pass");$("balloon").classList.add("burst");tone(110,.45,"sawtooth",.08);tone(55,.5,"sine",.1);
+  const {data,error}=await db.rpc("pick_speaker",{p_token:studentToken});
+  setTimeout(()=>$("balloon").classList.remove("burst"),500);
+  if(error)$("balloonResult").textContent=error.message;
+  else{$("balloon").textContent="✨";$("balloonResult").textContent="The balloon stopped! "+(data.avatar||"⭐")+" "+data.name+" will answer.";await refreshRoom()}
+  $("balloonButton").disabled=false;$("balloonButton").textContent="Pass the balloon again";balloonBusy=false;
+ },duration);
+}
+
+/* MODERATOR */
+async function login(){
+ try {
+  const {data,error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  if(error)return toast("Moderator sign-in error: "+error.message);
+  await loadAdmin();
+ } catch(e) { toast("Cannot reach Supabase during moderator sign-in: "+(e?.message||String(e))); console.error("moderator login failed",e); }
+}
+async function logout(){await db.auth.signOut();show("home");toast("Logged out.")}
+async function loadAdmin(){
+ const {data:u}=await db.auth.getUser();if(!u.user)return show("login");
+ const {data:role,error:roleErr}=await db.from("moderators").select("user_id").eq("user_id",u.user.id).maybeSingle();
+ if(roleErr||!role){await db.auth.signOut();toast("This account is not authorized as a moderator.");return show("login")}
+ const {data,error}=await db.from("activity_groups").select("id,slug,group_name,sort_order").order("sort_order");
+ if(error)return toast(error.message);adminGroups=data||[];
+ const opts=adminGroups.map(g=>`<option value="${g.id}">${escapeHTML(g.group_name)}</option>`).join("");
+ ["editGroup","memberGroup","controlGroup"].forEach(id=>$(id).innerHTML=opts);
+ await loadEditor();await loadMembers();await renderQR();await refreshControl();show("admin");
+}
+async function loadEditor(){
+ const id=$("editGroup").value;if(!id)return;
+ const g=adminGroups.find(x=>x.id===id);
+ const {data,error}=await db.from("group_content").select("*").eq("group_id",id).single();
+ if(error)return toast(error.message);
+ adminGroupContent[id]=data;$("editName").value=g.group_name;$("editScenario").value=data.scenario||"";
+ $("editQuestions").value=(data.discussion_questions||[]).join("\n");$("editUnlocks").value=(data.unlock_steps||[]).join("\n");$("editConcept").value=data.hidden_concept||"";
+}
+async function saveContent(){
+ const id=$("editGroup").value,g=adminGroups.find(x=>x.id===id),name=$("editName").value.trim();
+ if(!name)return toast("Enter a group name.");
+ const content={group_id:id,scenario:$("editScenario").value.trim(),discussion_questions:$("editQuestions").value.split("\n").map(x=>x.trim()).filter(Boolean),unlock_steps:$("editUnlocks").value.split("\n").map(x=>x.trim()).filter(Boolean),hidden_concept:$("editConcept").value.trim(),updated_at:new Date().toISOString()};
+ const {error:e1}=await db.from("activity_groups").update({group_name:name}).eq("id",id);if(e1)return toast(e1.message);
+ const {error:e2}=await db.from("group_content").upsert(content,{onConflict:"group_id"});if(e2)return toast(e2.message);
+ g.group_name=name;toast("Saved to Supabase.");await renderQR();
+}
+async function loadMembers(){
+ const id=$("memberGroup").value;if(!id)return;
+ const {data,error}=await db.from("group_members").select("member_name,avatar,sort_order").eq("group_id",id).order("sort_order");
+ if(error)return toast(error.message);
+ $("memberEditor").value=(data||[]).map(m=>m.member_name+" | "+(m.avatar||"⭐")).join("\n");
+}
+async function saveMembers(){
+ const id=$("memberGroup").value,lines=$("memberEditor").value.split("\n").map(x=>x.trim()).filter(Boolean);
+ if(!lines.length)return toast("Enter at least one member.");
+ const roster=lines.map((line,i)=>{const parts=line.split("|");return{group_id:id,member_name:(parts[0]||"").trim(),avatar:(parts[1]||"⭐").trim()||"⭐",sort_order:i+1}}).filter(x=>x.member_name);
+ const {error:delErr}=await db.from("group_members").delete().eq("group_id",id);if(delErr)return toast(delErr.message);
+ const {error}=await db.from("group_members").insert(roster);if(error)return toast(error.message);
+ await db.from("speaker_history").delete().eq("group_id",id);
+ toast("Member roster saved.");await loadMembers();
+}
+async function renderQR(){
+ $("qrGrid").innerHTML=adminGroups.map(g=>`<div class="question"><h3>${escapeHTML(g.group_name)}</h3><div class="qr" id="qr-${g.slug}"></div><p class="muted">Scan to open this group.</p><button class="secondary full" onclick="copyLink('${g.slug}')">Copy group link</button></div>`).join("");
+ adminGroups.forEach(g=>new QRCode($("qr-"+g.slug),{text:urlForGroup(g.slug),width:145,height:145,colorDark:"#111",colorLight:"#fff",correctLevel:QRCode.CorrectLevel.H}));
+}
+async function copyLink(slug){try{await navigator.clipboard.writeText(urlForGroup(slug));toast("Room link copied.")}catch(e){toast(urlForGroup(slug))}}
+function selectedControl(){return $("controlGroup").value}
+async function refreshControl(){
+ const id=selectedControl();if(!id)return;
+ const [{data:c},{data:r}]=await Promise.all([db.from("group_content").select("hidden_concept").eq("group_id",id).single(),db.from("group_rounds").select("*").eq("group_id",id).single()]);
+ $("adminConcept").textContent=c?.hidden_concept||"No concept";$("adminRoundStatus").textContent="Status: "+(r?.status||"waiting")+" · Current question: "+(r?.current_step??0);
+}
+async function setRound(patch){
+ const id=selectedControl();const {error}=await db.from("group_rounds").update({...patch,updated_at:new Date().toISOString()}).eq("group_id",id);
+ if(error)return toast(error.message);await refreshControl();toast("Group state updated.");
+}
+async function startRound(){const sec=Math.max(15,Math.min(1800,Number($("duration").value)||120));await setRound({status:"active",current_step:0,timer_seconds:sec,timer_ends_at:new Date(Date.now()+sec*1000).toISOString()})}
+async function nextQuestion(){
+ const id=selectedControl();const [{data:c},{data:r}]=await Promise.all([db.from("group_content").select("discussion_questions,unlock_steps").eq("group_id",id).single(),db.from("group_rounds").select("current_step").eq("group_id",id).single()]);
+ const total=(c?.discussion_questions?.length||0)+(c?.unlock_steps?.length||0),next=(r?.current_step||0)+1;
+ if(next>=total)return toast("All questions have been shown.");await setRound({current_step:next});
+}
+async function previousQuestion(){const id=selectedControl();const {data:r}=await db.from("group_rounds").select("current_step").eq("group_id",id).single();await setRound({current_step:Math.max(0,(r?.current_step||0)-1)})}
+async function addTime(){const id=selectedControl(),{data:r,error}=await db.from("group_rounds").select("timer_ends_at,timer_seconds").eq("group_id",id).single();if(error)return toast(error.message);const end=Math.max(Date.now(),r.timer_ends_at?new Date(r.timer_ends_at).getTime():Date.now())+15000;await setRound({timer_ends_at:new Date(end).toISOString(),timer_seconds:Math.ceil((end-Date.now())/1000)})}
+async function finishRound(){await setRound({status:"finished",timer_ends_at:null,balloon_active:false})}
+async function resetRound(){const id=selectedControl();await setRound({status:"waiting",current_step:0,timer_seconds:120,timer_ends_at:null,current_speaker_id:null,balloon_active:false});await db.from("speaker_history").delete().eq("group_id",id)}
+async function adminPickSpeaker(){
+ const id=selectedControl(),g=adminGroups.find(x=>x.id===id);if(!g)return;
+ // Moderator can use a temporary authenticated session through the same RPC.
+ const {data:settings,error}=await db.rpc("moderator_pick_speaker",{p_group_id:id});
+ if(error)return toast(error.message);toast("Selected: "+settings.name);await refreshControl();
+}
+async function triggerBalloon(){const id=selectedControl();const {error}=await db.from("group_rounds").update({balloon_active:true,updated_at:new Date().toISOString()}).eq("group_id",id);if(error)return toast(error.message);toast("Balloon activity started in the group room.");setTimeout(()=>db.from("group_rounds").update({balloon_active:false,updated_at:new Date().toISOString()}).eq("group_id",id),8500)}
+
+async function init(){
+ renderHome();
+ if(!navigator.onLine){$("connection").textContent="Offline: check your internet connection";return;}
+ try {
+  const check = await Promise.race([
+   db.from("activity_groups").select("id").limit(1),
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error("Supabase request timed out after 12 seconds")),12000))
+  ]);
+  if(check.error){$("connection").textContent="Database error: "+check.error.message;console.error("Supabase activity_groups check",check.error);}
+  else {$("connection").textContent="Connected to Supabase";}
+ } catch(e) {
+  $("connection").textContent="Connection failed: "+(e?.message||String(e));
+  console.error("Supabase connection test failed",e);
+ }
+
+ const params=new URLSearchParams(location.search),slug=params.get("group");
+ if(slug&&GROUPS.some(g=>g.slug===slug))openEntry(slug);
+ const {data}=await db.auth.getSession();
+ if(data.session){const {data:role}=await db.from("moderators").select("user_id").eq("user_id",data.session.user.id).maybeSingle();if(role)loadAdmin()}
+ $("connection").textContent=navigator.onLine?"Online":"Offline";
+ db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"&&!$("admin").classList.contains("hidden"))show("home")});
+}
+window.addEventListener("online",()=>$("connection").textContent="Online");
+window.addEventListener("offline",()=>$("connection").textContent="Offline");
+init();
+</script>
+</body>
+</html>
