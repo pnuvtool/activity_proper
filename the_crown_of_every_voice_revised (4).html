@@ -1,0 +1,4065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#433075">
+<title>The Crown of Every Voice</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#433075;
+  --lavender:#A58CF4;
+  --white:#FAFAFA;
+  --black:#0D0D0D;
+  --line:#A58CF466;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  min-height:100vh;
+  background:#FAFAFA;
+  color:#0D0D0D;
+  font-family:"Poppins",sans-serif;
+}
+body{
+  background:linear-gradient(155deg,#FAFAFA 0%,#f4efff 100%);
+}
+button,input,textarea,select{
+  font-family:"Poppins",sans-serif;
+}
+button{
+  cursor:pointer;
+  transition:transform .16s ease,filter .16s ease,background-color .16s ease,border-color .16s ease;
+  max-width:100%;
+  min-width:0;
+  min-height:42px;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.35;
+  text-align:center;
+}
+button:hover{transform:translateY(-1px);filter:brightness(1.05)}
+button:active{transform:scale(.98)}
+.hidden{display:none!important}
+
+.shell{width:min(1260px,calc(100% - 28px));margin:auto;padding:20px 0 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:#433075}
+.brandmark{
+  width:42px;height:42px;border-radius:12px;
+  display:grid;place-items:center;
+  background:#433075;color:#FAFAFA;
+  font-size:14px;font-weight:800;letter-spacing:.05em;
+}
+.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#433075}
+.brand-rule{width:64px;height:5px;border-radius:9px;background:#A58CF4;margin:0 auto 16px}
+
+.hero{text-align:center;padding:32px 12px 24px}
+.hero h1{font-size:clamp(32px,6vw,62px);font-weight:800;line-height:1.08;max-width:880px;margin:12px auto;color:#433075}
+.hero p{max-width:680px;margin:auto;color:#0D0D0D;line-height:1.7}
+
+.panel{
+  background:#FAFAFA;
+  color:#0D0D0D;
+  border:1px solid #A58CF477;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 10px 30px #43307510;
+}
+.section{margin-top:18px}
+h1,h2,h3,strong{font-weight:700}
+h2{font-size:clamp(22px,3vw,30px);margin:6px 0;color:#433075}
+h3{margin:0 0 8px;color:#433075}
+.muted,.statusline,.sound-note{color:#433075;line-height:1.6}
+.statusline{font-size:12px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.group-card{
+  min-height:132px;text-align:left;padding:20px;
+  background:#433075;color:#FAFAFA;
+  border:1px solid #433075;border-radius:18px;
+}
+.group-card strong{display:block;font-size:20px;margin:8px 0 4px}
+.group-card small{color:#FAFAFA;opacity:.88}
+.group-card:hover{border-color:#A58CF4;box-shadow:0 12px 28px #43307528}
+
+.primary,.gold{background:#433075;color:#FAFAFA;border:1px solid #433075;border-radius:12px;padding:11px 16px;font-weight:700}
+.secondary{background:#A58CF4;color:#433075;border:1px solid #A58CF4;border-radius:12px;padding:11px 16px;font-weight:700}
+.danger{background:#0D0D0D;color:#FAFAFA;border:1px solid #0D0D0D;border-radius:12px;padding:11px 16px;font-weight:700}
+.full{width:100%;display:block}
+
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.between{justify-content:space-between}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid #A58CF4;background:#A58CF424;color:#433075;
+  border-radius:999px;padding:6px 11px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+}
+
+label{display:block;color:#433075;font-size:13px;font-weight:700;margin:12px 0 6px}
+input,textarea,select{
+  width:100%;min-width:0;
+  background:#FAFAFA;color:#0D0D0D;
+  border:1px solid #A58CF4;border-radius:11px;
+  padding:11px 13px;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:#433075;box-shadow:0 0 0 3px #A58CF433}
+textarea{min-height:96px;resize:vertical;line-height:1.55}
+
+.scenario{
+  padding:18px;border-radius:16px;
+  border:1px solid #A58CF488;border-left:5px solid #433075;
+  background:#FAFAFA;color:#0D0D0D;
+  font-size:15px;line-height:1.75;white-space:pre-wrap;
+}
+.question-card{
+  padding:22px;border-radius:18px;
+  background:linear-gradient(145deg,#433075,#352460);
+  color:#FAFAFA;border:2px solid #A58CF4;
+  margin-top:12px;box-shadow:0 12px 30px #43307524;
+}
+.question-card .qtag{font-size:11px;color:#A58CF4;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.question-card .qtext{font-size:clamp(18px,2.8vw,24px);line-height:1.55;margin-top:8px;color:#FAFAFA;font-weight:600}
+.question-waiting{
+  padding:18px;border-radius:15px;
+  background:#f4efff;border:1px dashed #A58CF4;
+  color:#433075;margin-top:12px;font-weight:500;
+}
+
+.timer{
+  font-size:clamp(34px,6vw,56px);
+  font-weight:800;color:#433075;
+  font-variant-numeric:tabular-nums;
+}
+.timer.urgent{color:#0D0D0D;background:#A58CF433;padding:2px 12px;border-radius:12px}
+
+.member-grid{display:flex;gap:9px;flex-wrap:wrap}
+.member{
+  min-width:104px;padding:11px 12px;text-align:center;
+  border-radius:14px;background:#FAFAFA;color:#0D0D0D;
+  border:1px solid #A58CF477;
+}
+.member .avatar{
+  display:inline-grid;place-items:center;
+  width:30px;height:30px;border-radius:50%;
+  background:#A58CF4;color:#433075;
+  font-size:13px;font-weight:800;margin:0 auto 5px;
+}
+.member.selected{
+  border:2px solid #433075;
+  background:#A58CF433;
+  color:#433075;
+  box-shadow:0 6px 18px #43307522;
+}
+.member-status-dot{
+  display:block;font-size:10px;font-weight:600;color:#433075;margin-top:3px;
+}
+
+.modal-bg,.scenario-overlay,.speaker-overlay{
+  position:fixed;z-index:10000;inset:0;
+  background:#0D0D0Dcc;backdrop-filter:blur(8px);
+  display:grid;place-items:center;padding:16px;
+}
+.modal,.scenario-float,.speaker-float{
+  width:min(540px,100%);max-height:90vh;overflow:auto;
+  background:#FAFAFA;color:#0D0D0D;
+  border:2px solid #A58CF4;border-radius:22px;
+  padding:26px;box-shadow:0 24px 80px #0D0D0D55;text-align:center;
+}
+.scenario-float{width:min(740px,100%)}
+.scenario-float .scenario{margin:16px 0;text-align:left}
+.speaker-name{font-size:clamp(28px,6vw,44px);font-weight:800;line-height:1.12;color:#433075;margin:12px 0}
+.speaker-tag{
+  display:inline-block;border:1px solid #433075;background:#A58CF433;
+  border-radius:999px;padding:6px 14px;color:#433075;
+  font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+}
+
+.toast{
+  position:fixed;z-index:10050;bottom:20px;left:50%;transform:translateX(-50%);
+  background:#433075;color:#FAFAFA;border:1px solid #A58CF4;
+  border-radius:12px;padding:12px 18px;font-weight:700;
+  box-shadow:0 12px 32px #0D0D0D44;max-width:min(92vw,520px);text-align:center;
+}
+
+.qr{display:inline-block;padding:12px;background:#FAFAFA;border:1px solid #A58CF4;border-radius:12px}
+.qr img,.qr canvas{display:block}
+.queue-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.queue-chip{padding:6px 10px;border:1px solid #A58CF477;border-radius:10px;background:#FAFAFA;color:#0D0D0D;font-size:12px}
+.mini-btn{padding:7px 10px;border-radius:9px;font-size:11px;font-weight:700;border:1px solid #A58CF477;background:#FAFAFA;color:#433075;min-height:34px}
+.mini-btn.done{background:#433075;color:#FAFAFA;border-color:#433075}
+.speaker-now{padding:11px 14px;border-radius:12px;background:#f4efff;border:1px solid #A58CF4;margin-top:10px;font-size:13px;color:#0D0D0D}
+.monitor-meta{font-size:12px;color:#433075;line-height:1.55}
+.footer{text-align:center;color:#433075;font-size:12px;margin-top:34px}
+
+/* Student Compact Control Panel & Video */
+.student-control-bar{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);
+  gap:16px;
+  align-items:start;
+}
+.media-preview{
+  background:#0D0D0D;
+  border:1px solid #A58CF4;
+  border-radius:16px;
+  min-height:190px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.media-preview video{
+  width:100%;height:100%;min-height:190px;max-height:320px;object-fit:cover;
+}
+#studentLocalVideo{transform:scaleX(-1)}
+.media-placeholder{
+  color:#FAFAFA;
+  text-align:center;
+  padding:20px;
+  font-size:13px;
+  background:#1f1638;
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+}
+.media-actions{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
+.media-actions button{flex:1 1 135px}
+.media-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid #A58CF4;border-radius:999px;
+  padding:5px 11px;font-size:12px;font-weight:600;margin:3px 3px 3px 0;
+  background:#FAFAFA;color:#433075;
+}
+.media-pill.on{background:#433075;color:#FAFAFA;border-color:#433075}
+
+/* LiveKit Video Tiles (Shared Centralized Styling) */
+.livekit-video-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(185px,1fr));
+  gap:10px;
+  margin-top:12px;
+}
+.livekit-tile{
+  min-width:0;
+  overflow:hidden;
+  border:1px solid #A58CF4;
+  border-radius:14px;
+  background:#1f1638;
+  position:relative;
+  transition:box-shadow .2s ease,border-color .2s ease;
+}
+.livekit-tile video{
+  display:block;
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  background:#0D0D0D;
+}
+.livekit-tile audio{display:none}
+.livekit-tile.spotlight-speaker{
+  border:3px solid #433075;
+  box-shadow:0 0 0 4px #A58CF488,0 14px 32px #43307533;
+}
+.livekit-tile.speaking{
+  border-color:#A58CF4;
+  box-shadow:0 0 0 3px #A58CF4;
+}
+.livekit-tile-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 10px;background:#433075;color:#FAFAFA;
+}
+.livekit-tile-name{
+  color:#FAFAFA;font-size:12px;font-weight:700;
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.livekit-tile-badges{
+  display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+  padding:6px 9px;background:#FAFAFA;border-top:1px solid #A58CF455;
+  font-size:10px;font-weight:700;color:#433075;
+}
+.tile-tag{
+  padding:2px 7px;border-radius:999px;
+  background:#A58CF429;border:1px solid #A58CF477;color:#433075;
+}
+.tile-tag.warn{
+  background:#0D0D0D12;border-color:#0D0D0D33;color:#0D0D0D;
+}
+.livekit-fs-btn{
+  flex:0 0 auto;min-height:26px!important;padding:3px 8px!important;
+  border-radius:8px!important;font-size:10px!important;font-weight:700!important;
+  background:#FAFAFA!important;color:#433075!important;border:1px solid #A58CF4!important;
+}
+.livekit-tile:fullscreen,.livekit-tile:-webkit-full-screen{
+  width:100vw!important;height:100vh!important;border-radius:0!important;background:#0D0D0D!important;
+  display:flex!important;flex-direction:column!important;
+}
+.livekit-tile:fullscreen video,.livekit-tile:-webkit-full-screen video{
+  flex:1 1 auto!important;width:100%!important;height:calc(100vh - 46px)!important;aspect-ratio:auto!important;object-fit:contain!important;
+}
+.livekit-video-status{margin-top:8px;font-size:12px;color:#433075}
+
+/* Live TV Broadcast & Six Group Rooms */
+.live-tv-broadcast{
+  border:2px solid #433075;
+  background:#FAFAFA;
+}
+.tv-broadcast-banner{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 14px;border-radius:12px;background:#433075;color:#FAFAFA;margin-bottom:14px;
+}
+.tv-broadcast-banner .eyebrow{color:#A58CF4}
+.spotlight-box{
+  padding:16px;
+  border:2px solid #433075;
+  border-radius:18px;
+  background:#f8f5ff;
+}
+.spotlight-box .group-mini-tiles{
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+}
+.other-groups-grid{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:12px;
+  margin-top:10px;
+}
+.group-monitor-panel{
+  min-width:0;
+  border:1px solid #A58CF488;
+  border-radius:15px;
+  background:#FAFAFA;
+  padding:11px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.group-monitor-panel.is-completed-group{
+  border-color:#433075;
+  background:#f3efff;
+}
+.group-monitor-panel.is-disconnected-group{
+  border-style:dashed;
+  opacity:.9;
+}
+.group-panel-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap;
+}
+.group-panel-title{font-weight:800;color:#433075;font-size:14px}
+.group-panel-mobile-summary{display:none;width:100%;cursor:pointer;list-style:none}
+.group-panel-body{display:block}
+.group-mini-tiles{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:8px;
+}
+
+/* Consolidated Moderator Controller Directly Below Live TV */
+#moderatorMasterControls{
+  margin-top:18px;
+  padding:20px;
+  border:2px solid #433075;
+  border-radius:18px;
+  background:#FAFAFA;
+  color:#0D0D0D;
+}
+.control-header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:12px;border-bottom:1px solid #A58CF466;
+}
+.controller-sections{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+  margin-top:16px;
+}
+.control-item{
+  min-width:0;
+  padding:14px;
+  border:1px solid #A58CF477;
+  border-radius:14px;
+  background:#FAFAFA;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.control-item-title{
+  font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:#433075;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #A58CF444;
+}
+.control-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.control-actions button{flex:1 1 auto;padding:9px 11px;font-size:12px;min-height:38px}
+#masterTimerDisplay{
+  color:#433075;
+  font-size:34px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  margin:4px 0;
+}
+.attendance-list{
+  display:grid;gap:6px;max-height:190px;overflow:auto;margin-top:8px;
+}
+.attendance-row{
+  display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;
+  padding:6px 9px;border-radius:9px;border:1px solid #A58CF455;background:#f8f5ff;font-size:11px;
+}
+
+/* Evaluation & Certificate */
+.criteria-editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 90px;gap:8px;align-items:center}
+.criteria-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.criterion{margin:0;padding:13px;border:1px solid #A58CF466;border-radius:14px;background:#f8f5ff}
+.criterion span{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#0D0D0D;font-weight:700}
+.criterion b{color:#433075;white-space:nowrap}
+.criterion small{display:block;color:#433075;font-weight:400;line-height:1.45;margin:6px 0}
+.score-total-line{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;margin:8px 0 12px;border-top:1px solid #A58CF466;font-weight:700;
+}
+.score-total-line strong{font-size:24px;color:#433075}
+.live-score-total{font-size:clamp(30px,5vw,44px);font-weight:800;color:#433075;line-height:1.2}
+.live-score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.live-score-item{padding:10px;border:1px solid #A58CF466;border-radius:12px;background:#f8f5ff}
+.live-score-item strong{display:block;color:#433075;font-size:17px}
+
+/* Offscreen Certificate Render Surface (No Preview Modal) */
+#certificateRenderSandbox{
+  position:fixed;left:-9999px;top:0;width:920px;pointer-events:none;z-index:-1;
+}
+.certificate-card{
+  position:relative;overflow:hidden;
+  background:#FAFAFA;color:#0D0D0D;
+  border:8px double #433075;
+  padding:46px;text-align:center;min-height:520px;
+}
+.certificate-kicker{color:#433075;font-size:11px;letter-spacing:.22em;font-weight:700;text-transform:uppercase}
+.certificate-title{font-size:42px;font-weight:800;color:#433075;line-height:1.15;margin:14px 0}
+.certificate-group{font-size:30px;font-weight:700;color:#433075}
+.certificate-description{max-width:650px;margin:16px auto;line-height:1.7;color:#0D0D0D}
+.certificate-score{font-size:46px;font-weight:800;color:#433075;margin:10px 0}
+.certificate-names{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin:16px auto;max-width:680px;color:#0D0D0D;font-weight:600}
+.certificate-names span{border-bottom:1px solid #A58CF4;padding:4px 2px}
+.certificate-rubric{max-width:620px;margin:16px auto;text-align:left;border-collapse:collapse;width:100%;font-size:12px}
+.certificate-rubric td{padding:6px 8px;border-bottom:1px solid #A58CF466}
+.certificate-footer{margin-top:26px;display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;color:#433075;font-size:12px}
+.certificate-footer span{border-top:1px solid #433075;padding:7px 20px 0}
+.shine-line{height:3px;width:110px;background:#A58CF4;margin:14px auto;border-radius:4px}
+
+#participantJoinNotification{
+  margin-top:10px;padding:10px 14px;border-radius:12px;
+  border:1px solid #A58CF4;background:#f3efff;color:#433075;
+  font-size:13px;font-weight:700;
+}
+#participantJoinNotification:empty{display:none}
+
+@media (max-width: 1100px){
+  .other-groups-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .controller-sections{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 760px){
+  .student-control-bar,.criteria-grid,.live-score-grid,.controller-sections{grid-template-columns:1fr}
+  .other-groups-grid{grid-template-columns:1fr}
+  .group-panel-mobile-summary{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    padding:6px 2px;font-weight:800;color:#433075;
+  }
+  details.group-mobile-collapse:not([open]) .group-panel-body{display:none}
+  .row>button{flex:1 1 140px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="brandmark">CV</div><div>THE CROWN<div class="eyebrow">OF EVERY VOICE</div></div></div>
+ <div class="row"><span id="connection" class="statusline">Connecting…</span><button class="secondary" type="button" onclick="goHome()">Home</button></div>
+</header>
+
+<main id="home">
+ <section class="hero">
+  <div class="brand-rule" aria-hidden="true"></div>
+  <div class="eyebrow">A space for every learner</div>
+  <h1>The Crown of Every Voice</h1>
+  <p>Every voice matters. Every story belongs. Discover how respect, fairness, and understanding shape a learning community where everyone belongs.</p>
+  <div style="margin-top:22px"><button class="gold" type="button" onclick="show('login')">Moderator Dashboard</button></div>
+ </section>
+ <section class="panel section">
+  <div class="row between">
+   <div>
+    <div class="eyebrow">Your assigned room</div>
+    <h2>Choose your group</h2>
+    <p class="muted">Scan your group's QR code or choose your assigned room.</p>
+   </div>
+   <span class="badge">Six group rooms</span>
+  </div>
+  <div id="groupCards" class="grid" style="margin-top:14px"></div>
+ </section>
+</main>
+
+<!-- STUDENT ROOM ENTRY: ACCESS CODE + USERNAME ONLY -->
+<section id="entry" class="panel hidden" style="max-width:520px;margin:auto">
+ <div class="eyebrow">Private group access</div>
+ <h2 id="entryTitle">Enter your room</h2>
+ <p id="assignedGroupLabel" class="muted">Enter your username and group access code to join your assigned room.</p>
+ <label for="studentUsernameInput">Username</label>
+ <input id="studentUsernameInput" type="text" autocomplete="off" placeholder="Enter your username (e.g. Ricky, Aprilene, Student01)">
+ <label for="studentCode">Group access code</label>
+ <input id="studentCode" type="password" autocomplete="off" placeholder="Access code">
+ <p id="entryStatus" class="statusline" aria-live="polite" style="margin-top:10px"></p>
+ <button class="primary full" style="margin-top:14px" type="button" onclick="joinRoom()">Enter Group Room</button>
+ <button class="secondary full" style="margin-top:9px" type="button" onclick="goHome()">Back</button>
+</section>
+
+<!-- SIMPLIFIED STUDENT INTERFACE -->
+<section id="student" class="hidden">
+ <div class="row between">
+  <div>
+   <div class="eyebrow">Private group room</div>
+   <h2 id="roomName">Group</h2>
+   <p class="statusline" id="studentIdentityBanner">Signed in</p>
+  </div>
+  <div class="row">
+   <span id="studentConnBadge" class="badge">Connecting</span>
+   <span id="roundStatus" class="badge">Waiting</span>
+  </div>
+ </div>
+
+ <!-- COMPACT STUDENT CONTROL PANEL (CAMERA, MIC, CONNECTION STATUS, LIVE VIDEO) -->
+ <div class="panel section" id="studentMediaPanel">
+  <div class="row between">
+   <div>
+    <div class="eyebrow">Student controls &amp; live camera</div>
+    <h3>Group Video Room</h3>
+   </div>
+   <span class="muted" id="memberCount"></span>
+  </div>
+  <div class="student-control-bar" style="margin-top:12px">
+   <div class="media-preview" id="studentLocalPreviewBox">
+    <video id="studentLocalVideo" autoplay playsinline muted class="hidden"></video>
+    <div class="media-placeholder" id="studentMediaPlaceholder">Camera is off. Turn it on when you are ready.</div>
+   </div>
+   <div>
+    <div class="media-actions">
+     <button class="primary" id="studentCameraToggle" type="button" onclick="toggleStudentCamera()">Turn camera on</button>
+     <button class="secondary" id="studentMicToggle" type="button" onclick="toggleStudentMic()">Turn microphone on</button>
+    </div>
+    <div>
+     <span class="media-pill" id="studentCameraState">Camera off</span>
+     <span class="media-pill" id="studentMicState">Microphone off</span>
+    </div>
+    <p class="statusline" id="studentMediaStatus" aria-live="polite" style="margin-top:8px">Camera and microphone are controlled manually by you.</p>
+    <p id="studentLiveKitStatus" class="livekit-video-status">Connecting to group video room…</p>
+    <p class="statusline" id="speakerLabel" style="margin-top:8px;font-weight:700">No speaker selected yet.</p>
+   </div>
+  </div>
+  <div class="section">
+   <div id="studentVideoGrid" class="livekit-video-grid"></div>
+  </div>
+  <div class="section">
+   <div class="eyebrow">Group attendance &amp; roster</div>
+   <div id="members" class="member-grid" style="margin-top:8px"></div>
+  </div>
+ </div>
+
+ <!-- QUESTION CARD + INDIVIDUAL PRESENTER TIMER -->
+ <div class="panel section" id="studentQuestionPanel">
+  <div class="row between">
+   <div>
+    <div class="eyebrow">Live question &amp; presenter timer</div>
+    <h2>Question</h2>
+   </div>
+   <div id="studentTimer" class="timer">--:--</div>
+  </div>
+  <div id="question">
+   <div class="question-waiting">Waiting for the moderator to display the question.</div>
+  </div>
+  <div id="studentAnswerStatus" class="statusline" style="margin-top:12px"></div>
+ </div>
+
+ <!-- SITUATION / CHALLENGE -->
+ <div class="panel section">
+  <div class="row between">
+   <div>
+    <div class="eyebrow">Your group's challenge</div>
+    <h2>Situation</h2>
+   </div>
+   <button class="secondary" type="button" onclick="showScenarioFirst()">View Full Situation</button>
+  </div>
+  <div id="scenario" class="scenario" style="margin-top:10px"></div>
+ </div>
+
+ <!-- EVALUATION & CERTIFICATE DOWNLOAD (SHOWN AFTER SCORE RELEASE) -->
+ <div class="panel section" id="studentEvaluationPanel">
+  <div class="row between">
+   <div>
+    <div class="eyebrow">Group evaluation &amp; certificate</div>
+    <h2>Score &amp; Certificate</h2>
+   </div>
+   <span class="badge" id="studentScoreStatus">Not yet published</span>
+  </div>
+  <div id="studentScoreLive" style="margin-top:10px">
+   <p class="muted">Your moderator will release your group's evaluation and certificate here after scoring.</p>
+  </div>
+  <div id="studentCertDownloadArea" class="hidden" style="margin-top:14px">
+   <button class="primary" type="button" onclick="downloadStudentCertificate()">Download Certificate</button>
+  </div>
+ </div>
+</section>
+
+<!-- MODERATOR LOGIN -->
+<section id="login" class="panel hidden" style="max-width:480px;margin:auto">
+ <div class="eyebrow">Restricted access</div>
+ <h2>Moderator login</h2>
+ <p class="muted">Use the moderator account created in Supabase Authentication.</p>
+ <label for="email">Email</label>
+ <input id="email" type="email" autocomplete="username">
+ <label for="password">Password</label>
+ <input id="password" type="password" autocomplete="current-password">
+ <button class="primary full" style="margin-top:15px" type="button" onclick="login()">Sign in</button>
+ <button class="secondary full" style="margin-top:9px" type="button" onclick="goHome()">Back</button>
+</section>
+
+<!-- MODERATOR DASHBOARD -->
+<section id="admin" class="hidden">
+ <div class="row between">
+  <div>
+   <div class="eyebrow">Control center</div>
+   <h2>Moderator Dashboard</h2>
+   <p id="monitorUpdated" class="statusline">Loading room overview…</p>
+  </div>
+  <div class="row">
+   <button class="secondary" type="button" onclick="enableAdminAudio()">Enable Event Cues</button>
+   <button class="secondary" type="button" onclick="openQRManagement()">ROOM ACCESS / QR CODE</button>
+   <button class="secondary" type="button" onclick="refreshRoomMonitor()">Refresh Now</button>
+   <button class="danger" type="button" onclick="logout()">Log Out</button>
+  </div>
+ </div>
+
+ <div id="participantJoinNotification" role="status" aria-live="polite"></div>
+
+ <!-- LIVE TV BROADCAST USING STUDENT CAMERAS (SIX GROUP ROOMS + SPOTLIGHT) -->
+ <section id="moderatorLiveDashboard" class="panel section live-tv-broadcast">
+  <div class="tv-broadcast-banner">
+   <div>
+    <div class="eyebrow">LIVE TV BROADCAST · DIRECT STUDENT CAMERA FEEDS</div>
+    <h3 style="color:#FAFAFA;margin:2px 0">Six-Room Live Broadcast Monitor</h3>
+   </div>
+   <div class="row">
+    <span id="moderatorMediaStatus" class="badge" style="background:#FAFAFA;color:#433075">Connecting all 6 rooms…</span>
+   </div>
+  </div>
+
+  <div id="moderatorVideoDashboard">
+   <section id="activeGroupSpotlight" class="spotlight-box">
+    <div class="row between">
+     <div>
+      <p class="eyebrow">LIVE TV SPOTLIGHT · CURRENTLY PRESENTING GROUP</p>
+      <h3 id="spotlightGroupTitle">Group 1 · Currently Presenting</h3>
+     </div>
+     <span id="spotlightGroupBadge" class="badge">WAITING</span>
+    </div>
+    <div id="activeGroupVideoGrid" class="livekit-video-grid group-mini-tiles"></div>
+    <div id="spotlightGroupDetails" class="section"></div>
+   </section>
+
+   <section id="otherGroupsMonitoring" class="section">
+    <div class="row between">
+     <h3>All Other Group Rooms (Simultaneous Monitoring)</h3>
+     <span class="statusline">Click any group panel to switch the Live TV Spotlight without disconnecting other rooms.</span>
+    </div>
+    <div id="compactGroupVideoGrid" class="other-groups-grid"></div>
+   </section>
+  </div>
+
+  <!-- ONE CONSOLIDATED MODERATOR CONTROLLER DIRECTLY BELOW LIVE TV -->
+  <section id="moderatorMasterControls" aria-label="Consolidated Moderator Controller">
+   <div class="control-header">
+    <div>
+     <p class="eyebrow">CONSOLIDATED MODERATOR CONTROLLER</p>
+     <h3>Live Session Control Center</h3>
+    </div>
+    <span id="activeGroupStatus" class="badge">No active group</span>
+   </div>
+
+   <div class="controller-sections">
+    <!-- A. GROUP MANAGEMENT -->
+    <div class="control-item">
+     <div>
+      <div class="control-item-title">A. Group Management</div>
+      <label for="masterGroupSelect">Select Group</label>
+      <select id="masterGroupSelect" onchange="handleMasterGroupChange()"></select>
+      <p id="masterGroupStateLabel" class="statusline" style="margin-top:8px">Status: Waiting</p>
+     </div>
+     <div class="control-actions">
+      <button class="primary" type="button" onclick="openOrReopenSelectedGroup()">Open / Reopen Group</button>
+      <button class="secondary" type="button" onclick="completeCurrentGroupAndAdvance()">Mark Done &amp; Next Group</button>
+     </div>
+    </div>
+
+    <!-- B. SPEAKER MANAGEMENT -->
+    <div class="control-item">
+     <div>
+      <div class="control-item-title">B. Speaker Management</div>
+      <label for="masterSpeakerSelect">Active Respondent</label>
+      <select id="masterSpeakerSelect" onchange="handleMasterSpeakerSelectChange()">
+       <option value="">Select Speaker</option>
+      </select>
+      <div id="masterSpeakerQueue" class="queue-list" aria-live="polite"></div>
+     </div>
+     <div class="control-actions">
+      <button class="primary" type="button" onclick="confirmCurrentSpeaker()">Select / Change Speaker</button>
+      <button class="secondary" type="button" onclick="selectRandomSpeaker()">Randomize Speaker</button>
+      <button class="secondary" type="button" onclick="clearSelectedSpeaker()">Clear Selection</button>
+     </div>
+    </div>
+
+    <!-- C. QUESTION MANAGEMENT -->
+    <div class="control-item">
+     <div>
+      <div class="control-item-title">C. Question Management</div>
+      <p id="masterQuestionStatus" class="statusline">Question 1</p>
+      <p id="masterQuestionVisibility" class="statusline" style="font-weight:700">Student Display: Hidden</p>
+      <p id="masterConceptStatus" class="statusline">Hidden concept: —</p>
+     </div>
+     <div class="control-actions">
+      <button class="secondary" type="button" onclick="showPreviousQuestion()">Previous Question</button>
+      <button class="secondary" type="button" onclick="showNextQuestion()">Next Question</button>
+      <button class="primary" type="button" onclick="showQuestionToGroup()">SHOW QUESTION</button>
+      <button class="danger" type="button" onclick="hideQuestionFromGroup()">HIDE QUESTION</button>
+     </div>
+    </div>
+
+    <!-- D. INDIVIDUAL PRESENTER TIMER -->
+    <div class="control-item">
+     <div>
+      <div class="control-item-title">D. Individual Presenter Timer</div>
+      <label for="duration">Time Limit (seconds)</label>
+      <input id="duration" type="number" min="10" max="1800" value="120">
+      <div id="masterTimerDisplay">02:00</div>
+     </div>
+     <div class="control-actions">
+      <button class="primary" type="button" onclick="startExistingTimer()">Start</button>
+      <button class="secondary" type="button" onclick="pauseExistingTimer()">Pause</button>
+      <button class="secondary" type="button" onclick="resumeExistingTimer()">Resume</button>
+      <button class="secondary" type="button" onclick="resetExistingTimer()">Reset</button>
+      <button class="danger" type="button" onclick="endPresenterResponse()">End Response</button>
+     </div>
+    </div>
+
+    <!-- E. EVALUATION AND CERTIFICATES -->
+    <div class="control-item">
+     <div>
+      <div class="control-item-title">E. Evaluation &amp; Certificates</div>
+      <p id="masterEvalStatus" class="statusline">Score status: Not published</p>
+      <p class="statusline">Release scores to unlock certificate download inside the selected group's student room.</p>
+     </div>
+     <div class="control-actions">
+      <button class="secondary" type="button" onclick="jumpToEvaluationForSelectedGroup()">Enter / Edit Scores</button>
+      <button class="primary" type="button" onclick="quickPublishSelectedGroupScore()">Release Scores &amp; Certificate</button>
+      <button class="secondary" type="button" onclick="toggleSelectedGroupCertificateAvailability()">Toggle Certificate Release</button>
+     </div>
+    </div>
+
+    <!-- F. ATTENDANCE AND ROOM STATUS -->
+    <div class="control-item">
+     <div>
+      <div class="control-item-title">F. Attendance &amp; Room Status</div>
+      <p id="masterAttendanceSummary" class="statusline">0 participants connected</p>
+      <div id="masterAttendanceList" class="attendance-list"></div>
+     </div>
+    </div>
+   </div>
+  </section>
+ </section>
+
+ <!-- EVALUATION & SCORING RUBRIC -->
+ <div class="panel section" id="adminJudging">
+  <div class="eyebrow">Group evaluation</div>
+  <h3>Scoring Rubric &amp; Certificate Release</h3>
+  <p class="muted">Evaluate each group using the five-criterion, 15-point rubric. Releasing scores makes the evaluation and certificate download button available inside that group's student room.</p>
+  <label for="scoreGroup">Group to evaluate</label>
+  <select id="scoreGroup" onchange="loadGroupScore()"></select>
+  <div class="row between" style="margin-top:14px">
+   <strong>Judging criteria</strong>
+   <button class="secondary" type="button" onclick="toggleCriteriaEditor()">Edit criteria</button>
+  </div>
+  <div id="criteriaEditor" class="panel hidden" style="margin:10px 0;padding:14px">
+   <p class="muted">Edit each criterion's name, description, and maximum points (must total 15 points).</p>
+   <div id="criteriaEditRows" class="criteria-editor"></div>
+   <button class="gold" style="margin-top:12px" type="button" onclick="saveCriteriaEdits()">Save criteria</button>
+   <p class="muted" id="criteriaEditStatus"></p>
+  </div>
+  <div class="criteria-grid" id="scoringCriteriaGrid"></div>
+  <label for="scoreFeedback">Moderator's short commendation (optional)</label>
+  <textarea id="scoreFeedback" placeholder="A brief note recognizing the group's strengths."></textarea>
+  <div class="score-total-line"><span>Total score</span><strong id="scoreTotalPreview">0 / 15</strong></div>
+  <div class="row">
+   <button class="secondary" type="button" onclick="saveGroupScoreDraft()">Save Draft Scores</button>
+   <button class="primary" type="button" onclick="publishGroupScore()">Release Scores &amp; Unlock Student Certificate</button>
+   <button class="secondary" type="button" onclick="unpublishGroupScore()">Hide Scores / Lock Certificate</button>
+  </div>
+  <p class="muted" id="scoreSaveStatus" style="margin-top:8px">Scores are hidden from students until released.</p>
+ </div>
+
+ <!-- SCENARIO & QUESTION CONTENT EDITOR -->
+ <div class="panel section" id="adminContent">
+  <div class="eyebrow">Content editor</div>
+  <h3>Edit Scenarios and Questions</h3>
+  <label for="editGroup">Group</label>
+  <select id="editGroup" onchange="loadEditor()"></select>
+  <label for="editName">Group name</label>
+  <input id="editName">
+  <label for="editScenario">Scenario</label>
+  <textarea id="editScenario"></textarea>
+  <label for="editQuestions">Discussion questions (one per line)</label>
+  <textarea id="editQuestions"></textarea>
+  <label for="editUnlocks">Concept-unlocking prompts (one per line)</label>
+  <textarea id="editUnlocks"></textarea>
+  <label for="editConcept">Hidden concept (moderator only)</label>
+  <input id="editConcept">
+  <button class="gold full" style="margin-top:15px" type="button" onclick="saveContent()">Save all group content</button>
+ </div>
+
+ <!-- OPTIONAL REFERENCE ROSTER -->
+ <div class="panel section" id="adminRoster">
+  <div class="eyebrow">Optional reference roster</div>
+  <h3>Edit Group Roster</h3>
+  <label for="memberGroup">Group</label>
+  <select id="memberGroup" onchange="loadMembers()"></select>
+  <p class="muted">Optional saved roster names (one per line). Students may enter their assigned group room with any chosen username, and matching roster entries are associated case-insensitively.</p>
+  <textarea id="memberEditor" placeholder="Ricky&#10;Aprilene&#10;Student01"></textarea>
+  <button class="primary full" style="margin-top:12px" type="button" onclick="saveMembers()">Save member roster</button>
+ </div>
+</section>
+
+<!-- SEPARATE MENU: ROOM ACCESS / QR CODE -->
+<section id="qrManagementSection" class="section hidden">
+ <div class="panel">
+  <div class="row between">
+   <div>
+    <p class="eyebrow">ROOM ACCESS / QR CODE</p>
+    <h2>Room Access &amp; Group QR Codes</h2>
+    <p class="muted">Share these QR codes or direct room links with each assigned group.</p>
+   </div>
+   <div class="row">
+    <button class="secondary" type="button" onclick="renderQR()">Refresh QR Codes</button>
+    <button class="primary" type="button" onclick="returnToModeratorDashboard()">Back to Moderator Dashboard</button>
+   </div>
+  </div>
+  <div id="groupQRManagementGrid" class="grid" style="margin-top:16px"></div>
+ </div>
+</section>
+
+<div class="footer">THE CROWN OF EVERY VOICE · Every voice matters.</div>
+</div>
+
+<div id="certificateRenderSandbox" aria-hidden="true"></div>
+<div id="modalHost"></div>
+<div id="toastHost"></div>
+
+<script>
+/* ================= SUPABASE CONFIGURATION ================= */
+const SUPABASE_URL = "https://daeobowjwurpnbqguupq.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_LGz3gNKQflv1MB3xFLkooA_YsHDN1SE";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+  realtime: { params: { eventsPerSecond: 10 } }
+});
+
+const GROUPS = [
+  { slug: "group-1", name: "Group 1" },
+  { slug: "group-2", name: "Group 2" },
+  { slug: "group-3", name: "Group 3" },
+  { slug: "group-4", name: "Group 4" },
+  { slug: "group-5", name: "Group 5" },
+  { slug: "group-6", name: "Group 6" }
+];
+
+/* ================= APPLICATION STATE ================= */
+let selectedSlug = null;
+let studentToken = null;
+let room = null;
+let roomChannel = null;
+let roomControlChannel = null;
+let roomRefreshInterval = null;
+let adminGroups = [];
+let timerInterval = null;
+let audioCtx = null;
+let audioUnlocked = false;
+let adminGroupContent = {};
+let monitorInterval = null;
+let monitorClockInterval = null;
+let alarmedEnds = new Set();
+let lastStudentSpeakerId = null;
+let speakerQueues = {};
+let lastAnswerPopupKey = "";
+let monitorSnapshot = {
+  groups: [],
+  members: [],
+  rounds: [],
+  contents: [],
+  progress: [],
+  studentAnswers: [],
+  evaluations: [],
+  speakerHistory: []
+};
+let selectedSpotlightGroupId = null;
+
+/* Per-group real-time control state (question visibility, active presenter, timer, attendance) */
+const groupLiveState = new Map();
+const moderatorControlChannels = new Map();
+let studentSession = {
+  username: "",
+  participantId: "",
+  matchedMemberId: null,
+  groupId: "",
+  groupSlug: ""
+};
+let studentQuestionVisible = false;
+let studentActiveSpeaker = null; // { participantId, username, memberId }
+let studentPresenterTimer = null; // { endsAt, remainingSeconds, running, duration }
+let studentCertificatePopupShown = false;
+let studentGroupPresence = new Map();
+
+function $(id) { return document.getElementById(id); }
+function escapeHTML(v = "") {
+  return String(v).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+function toast(s) {
+  $("toastHost").innerHTML = `<div class="toast">${escapeHTML(s)}</div>`;
+  setTimeout(() => { $("toastHost").innerHTML = ""; }, 2900);
+}
+
+function getOrCreateGroupLiveState(groupId) {
+  const gid = String(groupId);
+  if (!groupLiveState.has(gid)) {
+    groupLiveState.set(gid, {
+      questionVisible: false,
+      activeSpeaker: null, // { participantId, username, memberId }
+      timer: {
+        duration: 120,
+        remainingSeconds: 120,
+        endsAt: null,
+        running: false
+      },
+      participants: new Map() // participantId -> { participantId, username, matchedMemberId, cameraOn, micOn, connected }
+    });
+  }
+  return groupLiveState.get(gid);
+}
+
+/* ================= SHORT WEB AUDIO EVENT CUES (NO BACKGROUND MUSIC) ================= */
+function getAudio() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === "suspended") {
+    audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
+
+function unlockAudio() {
+  try {
+    const c = getAudio();
+    if (!c) return false;
+    audioUnlocked = true;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+function playToneCue(notes) {
+  try {
+    const c = getAudio();
+    if (!c) return;
+    if (c.state === "suspended") {
+      if (!audioUnlocked) return;
+      c.resume().catch(() => {});
+    }
+    const base = c.currentTime;
+    notes.forEach(({ freq, delay = 0, duration = 0.16, gain = 0.045, type = "sine" }) => {
+      const osc = c.createOscillator();
+      const g = c.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, base + delay);
+      g.gain.setValueAtTime(0.0001, base + delay);
+      g.gain.exponentialRampToValueAtTime(gain, base + delay + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, base + delay + duration);
+      osc.connect(g);
+      g.connect(c.destination);
+      osc.start(base + delay);
+      osc.stop(base + delay + duration + 0.02);
+    });
+  } catch (e) {
+    // Respect browser autoplay restrictions silently
+  }
+}
+
+const EventCues = {
+  studentJoin() {
+    playToneCue([
+      { freq: 587.33, delay: 0, duration: 0.14, gain: 0.04, type: "sine" },
+      { freq: 880, delay: 0.11, duration: 0.2, gain: 0.045, type: "sine" }
+    ]);
+  },
+  speakerSelected() {
+    playToneCue([
+      { freq: 523.25, delay: 0, duration: 0.14, gain: 0.05, type: "triangle" },
+      { freq: 659.25, delay: 0.11, duration: 0.14, gain: 0.05, type: "triangle" },
+      { freq: 783.99, delay: 0.22, duration: 0.24, gain: 0.055, type: "sine" }
+    ]);
+  },
+  questionDisplayed() {
+    playToneCue([
+      { freq: 659.25, delay: 0, duration: 0.15, gain: 0.045, type: "sine" },
+      { freq: 987.77, delay: 0.12, duration: 0.22, gain: 0.05, type: "sine" }
+    ]);
+  },
+  groupTransition() {
+    playToneCue([
+      { freq: 440, delay: 0, duration: 0.14, gain: 0.04, type: "sine" },
+      { freq: 554.37, delay: 0.11, duration: 0.14, gain: 0.04, type: "sine" },
+      { freq: 659.25, delay: 0.22, duration: 0.2, gain: 0.045, type: "sine" }
+    ]);
+  },
+  groupCompleted() {
+    playToneCue([
+      { freq: 523.25, delay: 0, duration: 0.15, gain: 0.05, type: "sine" },
+      { freq: 659.25, delay: 0.12, duration: 0.15, gain: 0.05, type: "sine" },
+      { freq: 783.99, delay: 0.24, duration: 0.16, gain: 0.05, type: "sine" },
+      { freq: 1046.5, delay: 0.36, duration: 0.3, gain: 0.055, type: "sine" }
+    ]);
+  },
+  scoreReleased() {
+    playToneCue([
+      { freq: 587.33, delay: 0, duration: 0.15, gain: 0.05, type: "triangle" },
+      { freq: 739.99, delay: 0.12, duration: 0.15, gain: 0.05, type: "triangle" },
+      { freq: 880, delay: 0.24, duration: 0.28, gain: 0.055, type: "sine" }
+    ]);
+  },
+  certificateAvailable() {
+    playToneCue([
+      { freq: 659.25, delay: 0, duration: 0.14, gain: 0.05, type: "sine" },
+      { freq: 880, delay: 0.12, duration: 0.14, gain: 0.05, type: "sine" },
+      { freq: 1174.66, delay: 0.24, duration: 0.3, gain: 0.055, type: "sine" }
+    ]);
+  },
+  timeUp() {
+    playToneCue([
+      { freq: 880, delay: 0, duration: 0.22, gain: 0.07, type: "sine" },
+      { freq: 698.46, delay: 0.24, duration: 0.26, gain: 0.07, type: "sine" }
+    ]);
+  }
+};
+
+function enableAdminAudio() {
+  unlockAudio();
+  EventCues.groupTransition();
+  toast("Event audio cues enabled.");
+}
+
+window.notifyModeratorParticipantJoin = function(participantName, groupName) {
+  const notification = $("participantJoinNotification");
+  if (notification) {
+    notification.textContent = `${participantName} joined ${groupName}.`;
+  }
+  EventCues.studentJoin();
+};
+
+/* ================= NAVIGATION & QR MENU ================= */
+function show(id) {
+  ["home", "entry", "student", "login", "admin"].forEach(x => $(x)?.classList.add("hidden"));
+  $(id)?.classList.remove("hidden");
+  if (id !== "admin") $("qrManagementSection")?.classList.add("hidden");
+}
+
+function openQRManagement() {
+  $("qrManagementSection")?.classList.remove("hidden");
+  $("moderatorLiveDashboard")?.classList.add("hidden");
+  $("adminJudging")?.classList.add("hidden");
+  $("adminContent")?.classList.add("hidden");
+  $("adminRoster")?.classList.add("hidden");
+  renderQR();
+}
+
+function returnToModeratorDashboard() {
+  $("qrManagementSection")?.classList.add("hidden");
+  $("moderatorLiveDashboard")?.classList.remove("hidden");
+  $("adminJudging")?.classList.remove("hidden");
+  $("adminContent")?.classList.remove("hidden");
+  $("adminRoster")?.classList.remove("hidden");
+}
+
+async function goHome() {
+  if (roomControlChannel && studentSession.participantId) {
+    try {
+      await roomControlChannel.send({
+        type: "broadcast",
+        event: "participant-leave",
+        payload: { participantId: studentSession.participantId, username: studentSession.username }
+      });
+    } catch (_) {}
+  }
+  if (window.disconnectCurrentLiveKit) {
+    await window.disconnectCurrentLiveKit();
+  }
+  stopRoomRealtime();
+  studentToken = null;
+  room = null;
+  studentQuestionVisible = false;
+  studentActiveSpeaker = null;
+  studentPresenterTimer = null;
+  studentCertificatePopupShown = false;
+  studentSession = { username: "", participantId: "", matchedMemberId: null, groupId: "", groupSlug: "" };
+  window.crownVerifiedMemberName = null;
+  window.crownCurrentGroupId = null;
+  show("home");
+  history.replaceState({}, "", location.pathname);
+}
+
+function stopRoomRealtime() {
+  if (roomChannel) { db.removeChannel(roomChannel); roomChannel = null; }
+  if (roomControlChannel) { db.removeChannel(roomControlChannel); roomControlChannel = null; }
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  if (roomRefreshInterval) { clearInterval(roomRefreshInterval); roomRefreshInterval = null; }
+}
+
+function renderHome() {
+  $("groupCards").innerHTML = GROUPS.map((g, i) =>
+    `<button class="group-card" style="animation-delay:${i * 45}ms" type="button" onclick="openEntry('${g.slug}')">
+      <strong>${escapeHTML(g.name)}</strong>
+      <small>Enter assigned room</small>
+    </button>`
+  ).join("");
+}
+
+function openEntry(slug) {
+  const matchedGroup = GROUPS.find(g => g.slug === slug);
+  if (!matchedGroup) return;
+  selectedSlug = matchedGroup.slug;
+  $("entryTitle").textContent = matchedGroup.name + " Access";
+  $("assignedGroupLabel").textContent = "Assigned room: " + matchedGroup.name + ". Enter any username you choose and the group access code.";
+  $("studentUsernameInput").value = "";
+  $("studentCode").value = "";
+  $("entryStatus").textContent = "";
+  show("entry");
+  history.replaceState({}, "", "?group=" + encodeURIComponent(matchedGroup.slug));
+  setTimeout(() => $("studentUsernameInput")?.focus(), 50);
+}
+
+function urlForGroup(slug) {
+  const u = new URL(location.href);
+  u.search = "?group=" + encodeURIComponent(slug);
+  return u.toString();
+}
+
+/* ================= 2. STUDENT ROOM ENTRY (USERNAME-ONLY + OPTIONAL CASE-INSENSITIVE ROSTER MATCH) ================= */
+async function joinRoom() {
+  unlockAudio();
+  const chosenUsername = $("studentUsernameInput").value.trim();
+  const code = $("studentCode").value.trim();
+  const statusEl = $("entryStatus");
+
+  if (!chosenUsername) {
+    if (statusEl) statusEl.textContent = "Please enter your username.";
+    $("studentUsernameInput")?.focus();
+    return toast("Please enter a username.");
+  }
+  if (!code || !selectedSlug) {
+    if (statusEl) statusEl.textContent = "Please enter the group access code.";
+    $("studentCode")?.focus();
+    return toast("Enter the student access code.");
+  }
+
+  if (statusEl) statusEl.textContent = "Connecting to " + selectedSlug + "…";
+
+  try {
+    const { data, error } = await db.rpc("join_group", {
+      p_group_slug: selectedSlug,
+      p_student_code: code
+    });
+    if (error) {
+      if (statusEl) statusEl.textContent = "Room access error: " + error.message;
+      return toast("Room access error: " + error.message);
+    }
+    if (!data) {
+      if (statusEl) statusEl.textContent = "Could not create a group session.";
+      return toast("The server did not return a student session. Please try again.");
+    }
+
+    const candidateToken = data;
+    const { data: stateData, error: stateError } = await db.rpc("student_room_state", { p_token: candidateToken });
+    if (stateError || !stateData || !stateData.group || !stateData.round) {
+      if (statusEl) statusEl.textContent = "Could not load group room data.";
+      return toast("Could not load this group room.");
+    }
+
+    const expectedGroup = GROUPS.find(g => g.slug === selectedSlug);
+    const actualSlug = stateData.group.slug || selectedSlug;
+    if (selectedSlug && actualSlug !== selectedSlug) {
+      if (statusEl) statusEl.textContent = "Access is restricted to your assigned group.";
+      return toast("You can only access your assigned group (" + (expectedGroup?.name || selectedSlug) + ").");
+    }
+
+    // Optional case-insensitive roster matching without changing chosen display name
+    const groupId = String(stateData.group.id);
+    const lowerUsername = chosenUsername.toLowerCase();
+    let matchedRosterRecord = null;
+    const stateMembers = Array.isArray(stateData.members) ? stateData.members : [];
+    matchedRosterRecord = stateMembers.find(m =>
+      String(m.name || m.member_name || "").trim().toLowerCase() === lowerUsername
+    ) || null;
+
+    if (!matchedRosterRecord) {
+      try {
+        const { data: rosterRows } = await db
+          .from("group_members")
+          .select("id, member_name, group_id, sort_order")
+          .eq("group_id", groupId);
+        if (Array.isArray(rosterRows)) {
+          matchedRosterRecord = rosterRows.find(m =>
+            String(m.member_name || "").trim().toLowerCase() === lowerUsername
+          ) || null;
+        }
+      } catch (_) {}
+    }
+
+    const participantId = "student-" + crypto.randomUUID();
+    studentToken = candidateToken;
+    studentSession = {
+      username: chosenUsername, // Exact chosen casing preserved
+      participantId,
+      matchedMemberId: matchedRosterRecord ? String(matchedRosterRecord.id) : null,
+      groupId,
+      groupSlug: actualSlug
+    };
+
+    window.crownVerifiedMemberName = chosenUsername;
+    window.crownStudentIdentity = participantId;
+    window.crownMatchedMemberId = studentSession.matchedMemberId;
+    window.crownCurrentGroupId = groupId;
+
+    studentQuestionVisible = false;
+    studentActiveSpeaker = null;
+    studentPresenterTimer = null;
+    studentCertificatePopupShown = false;
+    studentGroupPresence.clear();
+    studentGroupPresence.set(participantId, {
+      participantId,
+      username: chosenUsername,
+      matchedMemberId: studentSession.matchedMemberId,
+      cameraOn: false,
+      micOn: false,
+      connected: true
+    });
+
+    const loaded = await refreshRoom();
+    if (!loaded) {
+      studentToken = null;
+      return;
+    }
+
+    $("studentIdentityBanner").textContent = "Username: " + chosenUsername + (matchedRosterRecord ? " · Roster matched" : "");
+    show("student");
+    subscribeRoom();
+    await subscribeStudentControlChannel(groupId);
+    showScenarioFirst();
+    EventCues.studentJoin();
+    toast("Welcome, " + chosenUsername + "!");
+
+    // Auto-connect student to group LiveKit video room in view/listen mode (camera & mic stay off until student enables them)
+    window.joinStudentVideoOnly?.().catch(err => console.warn("LiveKit initial join notice:", err));
+  } catch (e) {
+    console.error("joinRoom failed", e);
+    if (statusEl) statusEl.textContent = "Connection error: " + (e?.message || String(e));
+    toast("Cannot reach Supabase: " + (e?.message || String(e)));
+  }
+}
+
+/* ================= REALTIME GROUP CONTROL CHANNEL (QUESTIONS, SPEAKER, TIMER, ATTENDANCE) ================= */
+function controlChannelName(groupId) {
+  return "crown-control-" + String(groupId);
+}
+
+async function subscribeStudentControlChannel(groupId) {
+  if (roomControlChannel) {
+    await db.removeChannel(roomControlChannel);
+    roomControlChannel = null;
+  }
+  const gid = String(groupId);
+  roomControlChannel = db.channel(controlChannelName(gid), {
+    config: { broadcast: { self: true } }
+  });
+
+  roomControlChannel.on("broadcast", { event: "room-control" }, ({ payload }) => {
+    if (!payload || String(payload.groupId) !== gid) return;
+
+    if (payload.type === "question-visibility") {
+      const wasVisible = studentQuestionVisible;
+      studentQuestionVisible = Boolean(payload.visible);
+      if (typeof payload.step === "number" && room?.round) {
+        room.round.current_step = payload.step;
+      }
+      if (studentQuestionVisible && !wasVisible) {
+        EventCues.questionDisplayed();
+      }
+      renderRoom();
+    } else if (payload.type === "speaker-selected") {
+      studentActiveSpeaker = payload.speaker || null;
+      if (studentActiveSpeaker) {
+        showSelectedSpeakerModal(studentActiveSpeaker);
+        EventCues.speakerSelected();
+      }
+      renderRoom();
+    } else if (payload.type === "speaker-cleared") {
+      studentActiveSpeaker = null;
+      closeSpeakerReveal();
+      renderRoom();
+    } else if (payload.type === "timer-update") {
+      studentPresenterTimer = payload.timer || null;
+      renderTimer(room?.round || {});
+    } else if (payload.type === "score-released") {
+      refreshRoom();
+    } else if (payload.type === "state-sync") {
+      if (typeof payload.questionVisible === "boolean") {
+        studentQuestionVisible = payload.questionVisible;
+      }
+      if ("activeSpeaker" in payload) {
+        studentActiveSpeaker = payload.activeSpeaker;
+      }
+      if ("timer" in payload) {
+        studentPresenterTimer = payload.timer;
+      }
+      renderRoom();
+    }
+  });
+
+  roomControlChannel.on("broadcast", { event: "participant-state" }, ({ payload }) => {
+    if (!payload || String(payload.groupId) !== gid || !payload.participantId) return;
+    studentGroupPresence.set(payload.participantId, {
+      participantId: payload.participantId,
+      username: payload.username || "Participant",
+      matchedMemberId: payload.matchedMemberId || null,
+      cameraOn: Boolean(payload.cameraOn),
+      micOn: Boolean(payload.micOn),
+      connected: payload.connected !== false
+    });
+    renderRoom();
+  });
+
+  roomControlChannel.on("broadcast", { event: "participant-leave" }, ({ payload }) => {
+    if (!payload?.participantId) return;
+    const existing = studentGroupPresence.get(payload.participantId);
+    if (existing) {
+      existing.connected = false;
+      existing.cameraOn = false;
+      existing.micOn = false;
+      renderRoom();
+    }
+  });
+
+  await new Promise(resolve => {
+    roomControlChannel.subscribe(status => {
+      if (status === "SUBSCRIBED") {
+        $("studentConnBadge").textContent = "Connected";
+        resolve();
+      }
+    });
+  });
+
+  await broadcastStudentPresence();
+}
+
+async function broadcastStudentPresence(overrides = {}) {
+  if (!roomControlChannel || !studentSession.groupId || !studentSession.participantId) return;
+  const current = studentGroupPresence.get(studentSession.participantId) || {
+    participantId: studentSession.participantId,
+    username: studentSession.username,
+    matchedMemberId: studentSession.matchedMemberId,
+    cameraOn: false,
+    micOn: false,
+    connected: true
+  };
+  const next = { ...current, ...overrides, groupId: studentSession.groupId };
+  studentGroupPresence.set(studentSession.participantId, next);
+  try {
+    await roomControlChannel.send({
+      type: "broadcast",
+      event: "participant-state",
+      payload: next
+    });
+  } catch (_) {}
+}
+
+window.reportStudentMediaState = function(cameraOn, micOn) {
+  broadcastStudentPresence({ cameraOn: Boolean(cameraOn), micOn: Boolean(micOn), connected: true });
+};
+
+/* Moderator per-group control channel */
+async function ensureModeratorControlChannel(groupId) {
+  const gid = String(groupId);
+  if (moderatorControlChannels.has(gid)) {
+    return moderatorControlChannels.get(gid);
+  }
+  const ch = db.channel(controlChannelName(gid), {
+    config: { broadcast: { self: false } }
+  });
+
+  ch.on("broadcast", { event: "participant-state" }, ({ payload }) => {
+    if (!payload || String(payload.groupId) !== gid || !payload.participantId) return;
+    const st = getOrCreateGroupLiveState(gid);
+    const isNew = !st.participants.has(payload.participantId);
+    st.participants.set(payload.participantId, {
+      participantId: payload.participantId,
+      username: payload.username || "Participant",
+      matchedMemberId: payload.matchedMemberId || null,
+      cameraOn: Boolean(payload.cameraOn),
+      micOn: Boolean(payload.micOn),
+      connected: payload.connected !== false
+    });
+    if (isNew && payload.connected !== false) {
+      const grp = (monitorSnapshot.groups || []).find(g => String(g.id) === gid);
+      window.notifyModeratorParticipantJoin?.(payload.username || "Participant", grp?.group_name || "Group");
+    }
+    syncMasterControlPanel();
+  });
+
+  ch.on("broadcast", { event: "participant-leave" }, ({ payload }) => {
+    if (!payload?.participantId) return;
+    const st = getOrCreateGroupLiveState(gid);
+    const existing = st.participants.get(payload.participantId);
+    if (existing) {
+      existing.connected = false;
+      existing.cameraOn = false;
+      existing.micOn = false;
+      syncMasterControlPanel();
+    }
+  });
+
+  await new Promise(resolve => {
+    ch.subscribe(status => {
+      if (status === "SUBSCRIBED") resolve();
+    });
+  });
+
+  moderatorControlChannels.set(gid, ch);
+  // Push current state snapshot when channel connects
+  await broadcastGroupControlState(gid);
+  return ch;
+}
+
+async function sendGroupControlEvent(groupId, payload) {
+  const gid = String(groupId);
+  const ch = await ensureModeratorControlChannel(gid);
+  await ch.send({
+    type: "broadcast",
+    event: "room-control",
+    payload: { groupId: gid, ...payload }
+  });
+}
+
+async function broadcastGroupControlState(groupId) {
+  const gid = String(groupId);
+  const st = getOrCreateGroupLiveState(gid);
+  await sendGroupControlEvent(gid, {
+    type: "state-sync",
+    questionVisible: st.questionVisible,
+    activeSpeaker: st.activeSpeaker,
+    timer: st.timer
+  });
+}
+
+/* ================= STUDENT ROOM REFRESH & RENDERING ================= */
+async function refreshRoom() {
+  if (!studentToken) return false;
+  try {
+    const { data, error } = await db.rpc("student_room_state", { p_token: studentToken });
+    if (error || !data || !data.group || !data.round) {
+      toast("Could not load this group room.");
+      return false;
+    }
+    room = data;
+
+    const { data: answers } = await db
+      .from("group_student_question_answers")
+      .select("group_id,question_index,member_id,answered_at")
+      .eq("group_id", data.group.id);
+    room.studentAnswers = answers || [];
+
+    const { data: score } = await db
+      .from("group_evaluations")
+      .select("criteria_scores,total_score,feedback,published,updated_at")
+      .eq("group_id", data.group.id)
+      .maybeSingle();
+    room.groupScore = score || null;
+
+    try {
+      const { data: criteria } = await db
+        .from("group_evaluation_criteria")
+        .select("id,title,description,max_points")
+        .eq("is_active", true)
+        .order("display_order");
+      if (criteria?.length === 5) {
+        criteria.forEach(r => {
+          const c = SCORE_CRITERIA.find(x => x.key === r.id);
+          if (c) {
+            c.label = r.title;
+            c.description = r.description || "";
+            c.max = Number(r.max_points);
+          }
+        });
+      }
+    } catch (_) {}
+
+    renderRoom();
+    return true;
+  } catch (e) {
+    console.error("student_room_state failed", e);
+    return false;
+  }
+}
+
+function subscribeRoom() {
+  if (roomChannel) db.removeChannel(roomChannel);
+  const groupId = room?.group?.id;
+  if (!groupId) return;
+
+  roomChannel = db.channel("room-updates-" + groupId)
+    .on("postgres_changes", { event: "*", schema: "public", table: "group_rounds", filter: "group_id=eq." + groupId }, () => refreshRoom())
+    .on("postgres_changes", { event: "*", schema: "public", table: "group_student_question_answers", filter: "group_id=eq." + groupId }, () => refreshRoom())
+    .on("postgres_changes", { event: "*", schema: "public", table: "group_evaluations", filter: "group_id=eq." + groupId }, () => refreshRoom())
+    .subscribe(status => {
+      if (status === "SUBSCRIBED") {
+        $("connection").textContent = "Live connection";
+        $("studentConnBadge").textContent = "Live";
+      }
+    });
+
+  if (roomRefreshInterval) clearInterval(roomRefreshInterval);
+  roomRefreshInterval = setInterval(() => {
+    if (studentToken && !$("student").classList.contains("hidden")) {
+      refreshRoom();
+    }
+  }, 5000);
+}
+
+function showScenarioFirst() {
+  if (!room) return;
+  const scenario = room.content?.scenario || "The moderator has not added a situation yet.";
+  $("modalHost").innerHTML = `
+    <div class="scenario-overlay" id="scenarioOverlay">
+      <div class="scenario-float">
+        <div class="brand-rule" aria-hidden="true"></div>
+        <div class="eyebrow">Your group's challenge</div>
+        <h2>Read the Situation</h2>
+        <div class="scenario">${escapeHTML(scenario)}</div>
+        <p class="muted">Wait for your moderator to display the question and select a speaker.</p>
+        <button class="gold full" type="button" onclick="closeScenarioFirst()">Continue to Room</button>
+      </div>
+    </div>`;
+}
+function closeScenarioFirst() { $("scenarioOverlay")?.remove(); }
+
+/* 6. SELECTED SPEAKER NOTIFICATION (ONLY FOR SELECTED GROUP, DISPLAYS CHOSEN USERNAME) */
+function showSelectedSpeakerModal(speaker) {
+  if (!speaker || !speaker.username) return;
+  const host = $("modalHost");
+  host.innerHTML = `
+    <div class="speaker-overlay" id="speakerOverlay">
+      <div class="speaker-float">
+        <div class="brand-rule" aria-hidden="true"></div>
+        <div class="speaker-tag">NOW ANSWERING</div>
+        <div class="speaker-name">${escapeHTML(speaker.username)}</div>
+        <p class="muted" style="font-size:16px"><strong>${escapeHTML(speaker.username)}</strong> has been selected to answer.</p>
+        <button class="gold full" style="margin-top:16px" type="button" onclick="closeSpeakerReveal()">Got It</button>
+      </div>
+    </div>`;
+}
+function closeSpeakerReveal() { $("speakerOverlay")?.remove(); }
+
+function buildStudentAttendanceEntries() {
+  const entries = [];
+  const seenLower = new Set();
+
+  // Connected & previously connected live participants (preserve attendance on disconnect)
+  studentGroupPresence.forEach(p => {
+    const uname = String(p.username || "").trim();
+    if (!uname) return;
+    seenLower.add(uname.toLowerCase());
+    entries.push({
+      key: p.participantId,
+      username: uname,
+      memberId: p.matchedMemberId,
+      connected: p.connected !== false,
+      cameraOn: Boolean(p.cameraOn),
+      micOn: Boolean(p.micOn)
+    });
+  });
+
+  // Also include saved roster members who haven't joined live yet
+  (room?.members || []).forEach(m => {
+    const rName = String(m.name || "").trim();
+    if (!rName || seenLower.has(rName.toLowerCase())) return;
+    entries.push({
+      key: "roster-" + m.id,
+      username: rName,
+      memberId: String(m.id),
+      connected: false,
+      cameraOn: false,
+      micOn: false
+    });
+  });
+
+  return entries;
+}
+
+function renderRoom() {
+  if (!room) return;
+  const g = room.group;
+  const c = room.content || {};
+  const r = room.round || {};
+  const members = room.members || [];
+
+  $("roomName").textContent = g.name;
+  $("roundStatus").textContent = r.status || "waiting";
+  $("scenario").textContent = c.scenario || "The moderator has not added a situation yet.";
+
+  // Active speaker resolution (prefers real-time broadcast speaker with chosen username, falls back to DB round speaker)
+  let activeSpeakerName = studentActiveSpeaker?.username || "";
+  if (!activeSpeakerName && r.current_speaker_id) {
+    const dbSpk = members.find(m => String(m.id) === String(r.current_speaker_id));
+    if (dbSpk) activeSpeakerName = dbSpk.name;
+  }
+
+  // Trigger notification if DB round speaker changed and no broadcast was already shown
+  if (r.current_speaker_id && String(r.current_speaker_id) !== String(lastStudentSpeakerId)) {
+    lastStudentSpeakerId = String(r.current_speaker_id);
+    if (!studentActiveSpeaker && activeSpeakerName) {
+      showSelectedSpeakerModal({ username: activeSpeakerName, memberId: String(r.current_speaker_id) });
+      EventCues.speakerSelected();
+    }
+  }
+  if (!r.current_speaker_id && !studentActiveSpeaker) {
+    lastStudentSpeakerId = null;
+  }
+
+  // Attendance & participant list using chosen username consistently
+  const attendanceEntries = buildStudentAttendanceEntries();
+  const connectedCount = attendanceEntries.filter(e => e.connected).length;
+  $("memberCount").textContent = `${connectedCount} online · ${attendanceEntries.length} total`;
+
+  $("members").innerHTML = attendanceEntries.map(entry => {
+    const isSelected = Boolean(
+      activeSpeakerName &&
+      entry.username.toLowerCase() === activeSpeakerName.toLowerCase()
+    );
+    return `
+      <div class="member ${isSelected ? "selected" : ""}">
+        <span class="avatar">${escapeHTML(entry.username.charAt(0).toUpperCase())}</span>
+        <strong>${escapeHTML(entry.username)}</strong>
+        <span class="member-status-dot">${entry.connected ? "Online" : "Offline"}</span>
+      </div>`;
+  }).join("");
+
+  $("speakerLabel").textContent = activeSpeakerName
+    ? `NOW ANSWERING: ${activeSpeakerName}`
+    : "No speaker selected yet.";
+
+  // 5. Group-specific Question Display (controlled strictly by SHOW QUESTION / HIDE QUESTION)
+  const qs = [...(c.discussion_questions || []), ...(c.unlock_steps || [])];
+  const i = Number(r.current_step || 0);
+  const host = $("question");
+
+  if (studentQuestionVisible && qs[i] !== undefined) {
+    const isUnlock = i >= (c.discussion_questions || []).length;
+    const num = isUnlock ? i - (c.discussion_questions || []).length + 1 : i + 1;
+    host.innerHTML = `
+      <div class="question-card">
+        <div class="qtag">${isUnlock ? "Concept Discovery" : "Discussion Question"} ${num} of ${qs.length}</div>
+        <div class="qtext">${escapeHTML(qs[i])}</div>
+      </div>`;
+  } else if (r.status === "finished") {
+    host.innerHTML = `<div class="question-waiting"><strong>Round Completed</strong> — Thank you for sharing your voice!</div>`;
+  } else {
+    host.innerHTML = `<div class="question-waiting">Question is currently hidden. Wait for your moderator to display the question.</div>`;
+  }
+
+  // Recorded answers status
+  const answerRows = room.studentAnswers || [];
+  const currentAnswers = answerRows.filter(a => Number(a.question_index) === i);
+  const answeredIds = new Set(currentAnswers.map(a => String(a.member_id)));
+  const answerNames = members.filter(m => answeredIds.has(String(m.id))).map(m => m.name);
+  $("studentAnswerStatus").textContent = currentAnswers.length
+    ? `Recorded responses for Question ${i + 1}: ${answerNames.join(", ") || currentAnswers.length + " recorded"}`
+    : "";
+
+  // Score & Certificate Download (Section 8)
+  renderStudentScore(room.groupScore);
+
+  // Individual Presenter Timer (Section 7)
+  renderTimer(r);
+}
+
+/* ================= 7. INDIVIDUAL PRESENTER TIMER (TIMESTAMP-BASED, ZERO DELAY) ================= */
+function renderTimer(r) {
+  if (timerInterval) clearInterval(timerInterval);
+
+  const computeRemaining = () => {
+    // Prefer real-time presenter timer state if available
+    if (studentPresenterTimer) {
+      if (studentPresenterTimer.running && studentPresenterTimer.endsAt) {
+        return Math.max(0, Math.ceil((Number(studentPresenterTimer.endsAt) - Date.now()) / 1000));
+      }
+      return Math.max(0, Number(studentPresenterTimer.remainingSeconds || 0));
+    }
+    // Fallback to DB timer only if an individual speaker is actively assigned and timer_ends_at is set
+    if (r && r.status === "active" && r.current_speaker_id && r.timer_ends_at) {
+      return Math.max(0, Math.ceil((new Date(r.timer_ends_at).getTime() - Date.now()) / 1000));
+    }
+    return null;
+  };
+
+  const update = () => {
+    const remaining = computeRemaining();
+    const timerEl = $("studentTimer");
+    if (!timerEl) return;
+
+    if (remaining === null) {
+      timerEl.textContent = "--:--";
+      timerEl.classList.remove("urgent");
+      return;
+    }
+
+    const mins = String(Math.floor(remaining / 60)).padStart(2, "0");
+    const secs = String(remaining % 60).padStart(2, "0");
+    timerEl.textContent = `${mins}:${secs}`;
+
+    const isRunning = Boolean(
+      (studentPresenterTimer && studentPresenterTimer.running && studentPresenterTimer.endsAt) ||
+      (r && r.status === "active" && r.timer_ends_at)
+    );
+
+    if (isRunning && remaining <= 0) {
+      timerEl.classList.add("urgent");
+      const alarmKey = "stu-" + (studentPresenterTimer?.endsAt || r?.timer_ends_at || "end");
+      if (!alarmedEnds.has(alarmKey)) {
+        alarmedEnds.add(alarmKey);
+        EventCues.timeUp();
+      }
+    } else {
+      timerEl.classList.remove("urgent");
+    }
+  };
+
+  update();
+  timerInterval = setInterval(update, 250);
+}
+
+/* ================= 8. CERTIFICATE DOWNLOAD IN STUDENT ROOM (NO PREVIEW) ================= */
+function renderStudentScore(score) {
+  const box = $("studentScoreLive");
+  const status = $("studentScoreStatus");
+  const downloadArea = $("studentCertDownloadArea");
+  if (!box || !status) return;
+
+  if (!score || !score.published) {
+    status.textContent = "Not yet published";
+    box.innerHTML = '<p class="muted">Your moderator will release your group’s evaluation and certificate here after scoring.</p>';
+    downloadArea?.classList.add("hidden");
+    studentCertificatePopupShown = false;
+    return;
+  }
+
+  const v = score.criteria_scores || {};
+  status.textContent = "Scores Released";
+  box.innerHTML = `
+    <div class="live-score-total">${Number(score.total_score || 0)} <span style="font-size:16px">/ ${SCORE_MAX()}</span></div>
+    <div class="live-score-grid">
+      ${SCORE_CRITERIA.map(c => `<div class="live-score-item"><span>${escapeHTML(c.label)}</span><strong>${Number(v[c.key] || 0)} / ${c.max}</strong></div>`).join("")}
+    </div>
+    ${score.feedback ? `<p class="muted"><strong>Moderator's commendation:</strong> ${escapeHTML(score.feedback)}</p>` : ""}
+    <p class="statusline">Released: ${new Date(score.updated_at).toLocaleString()}</p>
+  `;
+
+  // Keep download button permanently available after release
+  downloadArea?.classList.remove("hidden");
+
+  // Show popup once when score release is detected
+  if (!studentCertificatePopupShown) {
+    studentCertificatePopupShown = true;
+    EventCues.scoreReleased();
+    setTimeout(() => EventCues.certificateAvailable(), 450);
+    showCertificateReadyPopup();
+  }
+}
+
+function showCertificateReadyPopup() {
+  const host = $("modalHost");
+  if (!host) return;
+  host.innerHTML = `
+    <div class="modal-bg" id="certReadyOverlay">
+      <div class="modal">
+        <div class="brand-rule" aria-hidden="true"></div>
+        <div class="speaker-tag">CERTIFICATE AVAILABLE</div>
+        <h2 style="margin-top:14px">YOUR CERTIFICATE IS READY!</h2>
+        <p class="muted" style="font-size:16px">Your certificate has been released.</p>
+        <div class="row" style="margin-top:18px;justify-content:center">
+          <button class="primary" type="button" onclick="downloadStudentCertificate()">DOWNLOAD CERTIFICATE</button>
+          <button class="secondary" type="button" onclick="closeCertificateReadyPopup()">Close</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function closeCertificateReadyPopup() {
+  $("certReadyOverlay")?.remove();
+}
+
+async function downloadStudentCertificate() {
+  if (!studentToken || !room?.group?.id) {
+    return toast("Enter your assigned group room first.");
+  }
+  if (!room.groupScore || !room.groupScore.published) {
+    return toast("Your certificate is not available until the moderator releases scores.");
+  }
+
+  try {
+    // Re-verify published status and group ownership directly from Supabase for this student's room
+    const { data: verifiedScore, error } = await db
+      .from("group_evaluations")
+      .select("group_id,criteria_scores,total_score,feedback,published,updated_at")
+      .eq("group_id", room.group.id)
+      .eq("published", true)
+      .maybeSingle();
+
+    if (error || !verifiedScore) {
+      return toast("Certificate release could not be verified.");
+    }
+
+    const memberList = (room.members || []).map(m => ({ member_name: m.name }));
+    // Include student's chosen username if not already listed
+    if (
+      studentSession.username &&
+      !memberList.some(m => m.member_name.toLowerCase() === studentSession.username.toLowerCase())
+    ) {
+      memberList.push({ member_name: studentSession.username });
+    }
+
+    const certData = {
+      group: { group_name: room.group.name },
+      members: memberList,
+      score: verifiedScore
+    };
+
+    const sandbox = $("certificateRenderSandbox");
+    sandbox.innerHTML = certificateMarkup(certData);
+    const card = sandbox.querySelector(".certificate-card");
+    if (!card || !window.html2canvas) {
+      throw new Error("Certificate generator is unavailable.");
+    }
+
+    const canvas = await html2canvas(card, { backgroundColor: "#FAFAFA", scale: 2, useCORS: true });
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("Could not render certificate image.");
+
+    const safeFileName = (studentSession.username || room.group.name || "student")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-") + "-certificate.png";
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = safeFileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2500);
+    sandbox.innerHTML = "";
+    closeCertificateReadyPopup();
+    toast("Certificate downloaded.");
+  } catch (e) {
+    toast(e.message || "Could not download certificate.");
+  }
+}
+
+/* ================= MODERATOR AUTH & LIFECYCLE ================= */
+async function login() {
+  unlockAudio();
+  try {
+    const { error } = await db.auth.signInWithPassword({
+      email: $("email").value.trim(),
+      password: $("password").value
+    });
+    if (error) return toast("Moderator sign-in error: " + error.message);
+    await loadAdmin();
+  } catch (e) {
+    toast("Cannot reach Supabase during moderator sign-in: " + (e?.message || String(e)));
+  }
+}
+
+async function logout() {
+  await window.disconnectModeratorLiveKit?.();
+  for (const [, ch] of moderatorControlChannels.entries()) {
+    await db.removeChannel(ch).catch(() => {});
+  }
+  moderatorControlChannels.clear();
+  if (monitorInterval) clearInterval(monitorInterval);
+  monitorInterval = null;
+  if (monitorClockInterval) clearInterval(monitorClockInterval);
+  monitorClockInterval = null;
+  await db.auth.signOut();
+  show("home");
+  toast("Logged out.");
+}
+
+/* ================= CONSOLIDATED MODERATOR CONTROLLER & SIX-GROUP MONITORING ================= */
+function getActiveMasterGroupId() {
+  const sel = $("masterGroupSelect");
+  if (sel && sel.value) return String(sel.value);
+  if (selectedSpotlightGroupId) return String(selectedSpotlightGroupId);
+  return monitorSnapshot.groups?.[0]?.id ? String(monitorSnapshot.groups[0].id) : "";
+}
+
+function getGroupSpeakerCandidates(groupId) {
+  const gid = String(groupId);
+  const liveState = getOrCreateGroupLiveState(gid);
+  const roster = (monitorSnapshot.members || []).filter(m => String(m.group_id) === gid);
+  const candidates = [];
+  const seenLower = new Set();
+
+  // Connected live participants first (using their chosen username)
+  liveState.participants.forEach(p => {
+    if (p.connected === false) return;
+    const uname = String(p.username || "").trim();
+    if (!uname) return;
+    seenLower.add(uname.toLowerCase());
+    candidates.push({
+      key: p.participantId,
+      participantId: p.participantId,
+      memberId: p.matchedMemberId || null,
+      username: uname,
+      online: true
+    });
+  });
+
+  // Also check LiveKit connected participants for this group
+  const lkParticipants = window.getModeratorGroupParticipants?.(gid) || [];
+  lkParticipants.forEach(lk => {
+    const uname = String(lk.name || "").trim();
+    if (!uname || seenLower.has(uname.toLowerCase())) return;
+    seenLower.add(uname.toLowerCase());
+    const matched = roster.find(m => String(m.member_name || "").trim().toLowerCase() === uname.toLowerCase());
+    candidates.push({
+      key: lk.identity,
+      participantId: lk.identity,
+      memberId: matched ? String(matched.id) : null,
+      username: uname,
+      online: true
+    });
+  });
+
+  // Saved roster members not currently online
+  roster.forEach(m => {
+    const uname = String(m.member_name || "").trim();
+    if (!uname || seenLower.has(uname.toLowerCase())) return;
+    seenLower.add(uname.toLowerCase());
+    candidates.push({
+      key: "member-" + m.id,
+      participantId: null,
+      memberId: String(m.id),
+      username: uname,
+      online: false
+    });
+  });
+
+  return candidates;
+}
+
+function syncMasterControlPanel() {
+  const groupId = getActiveMasterGroupId();
+  const select = $("masterGroupSelect");
+  if (select && groupId && select.value !== groupId) {
+    select.value = groupId;
+  }
+
+  const g = (monitorSnapshot.groups || []).find(x => String(x.id) === groupId);
+  const round = (monitorSnapshot.rounds || []).find(r => String(r.group_id) === groupId) || {};
+  const content = (monitorSnapshot.contents || []).find(c => String(c.group_id) === groupId) || {};
+  const evaluation = (monitorSnapshot.evaluations || []).find(e => String(e.group_id) === groupId) || null;
+  const liveState = groupId ? getOrCreateGroupLiveState(groupId) : null;
+
+  const questions = [...(content.discussion_questions || []), ...(content.unlock_steps || [])];
+  const step = Number(round.current_step || 0);
+  const status = round.status || "waiting";
+
+  if ($("activeGroupStatus")) {
+    $("activeGroupStatus").textContent = g ? `${g.group_name} · ${status.toUpperCase()}` : "No active group";
+  }
+  if ($("masterGroupStateLabel")) {
+    $("masterGroupStateLabel").textContent = g
+      ? `Status: ${status.toUpperCase()} · ${status === "finished" ? "Completed (can reopen)" : "Ready"}`
+      : "Status: —";
+  }
+
+  // B. Speaker Management dropdown
+  const speakerSel = $("masterSpeakerSelect");
+  const candidates = groupId ? getGroupSpeakerCandidates(groupId) : [];
+  if (speakerSel) {
+    const currentKey = liveState?.activeSpeaker?.key || speakerSel.value || "";
+    speakerSel.innerHTML = `<option value="">Select Speaker</option>` + candidates.map(c =>
+      `<option value="${escapeHTML(c.key)}" ${c.key === currentKey ? "selected" : ""}>${escapeHTML(c.username)}${c.online ? " (Online)" : ""}</option>`
+    ).join("");
+    if (liveState?.activeSpeaker?.key) {
+      speakerSel.value = liveState.activeSpeaker.key;
+    }
+  }
+
+  // C. Question Management status
+  if ($("masterQuestionStatus")) {
+    const qText = questions[step] || "No question configured";
+    $("masterQuestionStatus").textContent = questions.length
+      ? `Question ${Math.min(step + 1, questions.length)} of ${questions.length}: ${qText}`
+      : "No questions configured for this group.";
+  }
+  if ($("masterQuestionVisibility") && liveState) {
+    $("masterQuestionVisibility").textContent = liveState.questionVisible
+      ? "Student Display: VISIBLE to " + (g?.group_name || "group")
+      : "Student Display: HIDDEN";
+  }
+  if ($("masterConceptStatus")) {
+    $("masterConceptStatus").textContent = "Hidden concept: " + (content.hidden_concept || "—");
+  }
+
+  // E. Evaluation status
+  if ($("masterEvalStatus")) {
+    if (evaluation?.published) {
+      $("masterEvalStatus").textContent = `Score: ${evaluation.total_score}/${SCORE_MAX()} · RELEASED (Certificate unlocked)`;
+    } else if (evaluation) {
+      $("masterEvalStatus").textContent = `Score: ${evaluation.total_score}/${SCORE_MAX()} · Draft (Certificate locked)`;
+    } else {
+      $("masterEvalStatus").textContent = "Score: Not yet entered";
+    }
+  }
+
+  // F. Attendance and room status
+  if ($("masterAttendanceSummary") && $("masterAttendanceList") && liveState) {
+    const allParticipants = Array.from(liveState.participants.values());
+    const lkParts = window.getModeratorGroupParticipants?.(groupId) || [];
+    const merged = new Map();
+
+    allParticipants.forEach(p => {
+      merged.set(p.username.toLowerCase(), {
+        username: p.username,
+        connected: p.connected !== false,
+        cameraOn: Boolean(p.cameraOn),
+        micOn: Boolean(p.micOn)
+      });
+    });
+
+    lkParts.forEach(lk => {
+      const k = String(lk.name || "").toLowerCase();
+      const prev = merged.get(k) || { username: lk.name, connected: true, cameraOn: false, micOn: false };
+      merged.set(k, {
+        username: lk.name,
+        connected: true,
+        cameraOn: Boolean(lk.cameraOn || prev.cameraOn),
+        micOn: Boolean(lk.micOn || prev.micOn)
+      });
+    });
+
+    const list = Array.from(merged.values());
+    const onlineCount = list.filter(x => x.connected).length;
+    $("masterAttendanceSummary").textContent = `${onlineCount} online · ${list.length} attended in ${g?.group_name || "group"}`;
+
+    $("masterAttendanceList").innerHTML = list.length
+      ? list.map(p => `
+          <div class="attendance-row">
+            <strong>${escapeHTML(p.username)}</strong>
+            <span>${p.connected ? "Connected" : "Disconnected"} · Cam ${p.cameraOn ? "On" : "Off"} · Mic ${p.micOn ? "On" : "Off"}</span>
+          </div>`).join("")
+      : `<div class="statusline">No students have joined ${escapeHTML(g?.group_name || "this group")} yet.</div>`;
+  }
+
+  renderSpeakerQueue(groupId);
+  renderVideoDashboardLayout();
+  updateMonitorClocks();
+}
+
+function handleMasterGroupChange() {
+  const groupId = $("masterGroupSelect")?.value;
+  if (!groupId) return;
+  selectedSpotlightGroupId = String(groupId);
+  const scoreSel = $("scoreGroup");
+  if (scoreSel && scoreSel.value !== String(groupId)) {
+    scoreSel.value = String(groupId);
+    loadGroupScore();
+  }
+  EventCues.groupTransition();
+  window.setModeratorSpotlightGroup?.(String(groupId));
+  syncMasterControlPanel();
+}
+
+function handleMasterSpeakerSelectChange() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return;
+  const key = $("masterSpeakerSelect")?.value || "";
+  const candidates = getGroupSpeakerCandidates(groupId);
+  const chosen = candidates.find(c => c.key === key);
+  window.updateModeratorSpotlightSpeaker?.(groupId, chosen?.username || "");
+}
+
+/* A. Group Management Handlers */
+async function openOrReopenSelectedGroup() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  const { data: existing, error: readError } = await db
+    .from("group_rounds")
+    .select("status,current_step")
+    .eq("group_id", groupId)
+    .single();
+  if (readError) return toast("Could not read group status: " + readError.message);
+
+  // Reopening preserves attendance, answers, scores, and speaker history
+  const keepStep = Number(existing?.current_step || 0);
+  const { error } = await db
+    .from("group_rounds")
+    .update({
+      status: "active",
+      current_step: keepStep,
+      updated_at: new Date().toISOString()
+    })
+    .eq("group_id", groupId);
+  if (error) return toast("Could not open group: " + error.message);
+
+  EventCues.groupTransition();
+  toast("Group opened and active. Existing records preserved.");
+  await refreshRoomMonitor();
+}
+
+async function completeCurrentGroupAndAdvance() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+
+  try {
+    // Save completion status while preserving attendance, answers, scores, and speaker history
+    const liveState = getOrCreateGroupLiveState(groupId);
+    liveState.timer.running = false;
+    liveState.timer.endsAt = null;
+    await sendGroupControlEvent(groupId, { type: "timer-update", timer: liveState.timer });
+
+    const { error } = await db
+      .from("group_rounds")
+      .update({
+        status: "finished",
+        timer_ends_at: null,
+        balloon_active: false,
+        updated_at: new Date().toISOString()
+      })
+      .eq("group_id", groupId);
+    if (error) throw error;
+
+    EventCues.groupCompleted();
+    await refreshRoomMonitor();
+
+    // Automatically move spotlight to next unfinished group while keeping all 6 rooms connected
+    const groups = monitorSnapshot.groups || [];
+    const rounds = monitorSnapshot.rounds || [];
+    const currentIdx = groups.findIndex(g => String(g.id) === groupId);
+    const ordered = currentIdx >= 0
+      ? [...groups.slice(currentIdx + 1), ...groups.slice(0, currentIdx)]
+      : groups;
+
+    const nextUnfinished = ordered.find(g => {
+      const r = rounds.find(x => String(x.group_id) === String(g.id));
+      return (r?.status || "waiting") !== "finished";
+    });
+
+    if (nextUnfinished) {
+      selectedSpotlightGroupId = String(nextUnfinished.id);
+      if ($("masterGroupSelect")) $("masterGroupSelect").value = String(nextUnfinished.id);
+      if ($("scoreGroup")) {
+        $("scoreGroup").value = String(nextUnfinished.id);
+        await loadGroupScore();
+      }
+      window.setModeratorSpotlightGroup?.(String(nextUnfinished.id));
+      syncMasterControlPanel();
+      toast(`Group marked done. Spotlight moved to ${nextUnfinished.group_name}.`);
+    } else {
+      toast("Group marked done. All six groups have finished.");
+    }
+  } catch (err) {
+    toast("Could not save group completion: " + (err?.message || String(err)));
+  }
+}
+
+/* B. Speaker Management Handlers */
+function renderSpeakerQueue(groupId) {
+  const targetGroupId = String(groupId || getActiveMasterGroupId());
+  const el = $("masterSpeakerQueue");
+  if (!el || !targetGroupId) return;
+  const q = speakerQueues[targetGroupId] || [];
+  el.innerHTML = q.length
+    ? q.map((c, i) =>
+        `<button class="mini-btn ${i === 0 ? "done" : ""}" type="button" onclick="selectQueuedSpeaker('${escapeHTML(targetGroupId)}','${escapeHTML(c.key)}')">${i + 1}. ${escapeHTML(c.username)}</button>`
+      ).join("")
+    : '<span class="statusline">Use Randomize Speaker for a no-repeat queue.</span>';
+}
+
+async function selectQueuedSpeaker(groupId, candidateKey) {
+  const q = speakerQueues[groupId] || [];
+  const idx = q.findIndex(c => c.key === candidateKey);
+  if (idx < 0) return;
+  const [chosen] = q.splice(idx, 1);
+  speakerQueues[groupId] = q;
+  if ($("masterSpeakerSelect")) $("masterSpeakerSelect").value = chosen.key;
+  await applySpeakerSelection(groupId, chosen);
+  renderSpeakerQueue(groupId);
+}
+
+async function selectRandomSpeaker() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  const candidates = getGroupSpeakerCandidates(groupId);
+  if (!candidates.length) return toast("No participants or roster members available in this group.");
+
+  const pool = [...candidates];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  speakerQueues[groupId] = pool.slice(1);
+  const chosen = pool[0];
+  if ($("masterSpeakerSelect")) $("masterSpeakerSelect").value = chosen.key;
+  await applySpeakerSelection(groupId, chosen);
+  renderSpeakerQueue(groupId);
+}
+
+async function confirmCurrentSpeaker() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  const key = $("masterSpeakerSelect")?.value;
+  if (!key) return toast("Choose a speaker first.");
+  const candidates = getGroupSpeakerCandidates(groupId);
+  const chosen = candidates.find(c => c.key === key);
+  if (!chosen) return toast("Selected speaker was not found.");
+  await applySpeakerSelection(groupId, chosen);
+}
+
+async function applySpeakerSelection(groupId, candidate) {
+  const gid = String(groupId);
+  const liveState = getOrCreateGroupLiveState(gid);
+
+  // Only one active respondent at a time; do NOT auto-start timer or auto-display question
+  liveState.activeSpeaker = {
+    key: candidate.key,
+    participantId: candidate.participantId,
+    memberId: candidate.memberId,
+    username: candidate.username
+  };
+
+  // Persist speaker selection & speaker history if matched to a DB member record
+  const dbUpdate = {
+    current_speaker_id: candidate.memberId || null,
+    updated_at: new Date().toISOString()
+  };
+  await db.from("group_rounds").update(dbUpdate).eq("group_id", gid);
+
+  if (candidate.memberId) {
+    try {
+      const { data: roundRow } = await db.from("group_rounds").select("current_step").eq("group_id", gid).maybeSingle();
+      await db.from("speaker_history").insert({
+        group_id: gid,
+        member_id: candidate.memberId,
+        question_index: Number(roundRow?.current_step || 0)
+      });
+    } catch (_) {}
+  }
+
+  // Send targeted speaker notification ONLY to the selected group
+  await sendGroupControlEvent(gid, {
+    type: "speaker-selected",
+    speaker: liveState.activeSpeaker
+  });
+
+  window.updateModeratorSpotlightSpeaker?.(gid, candidate.username);
+  EventCues.speakerSelected();
+  toast(`NOW ANSWERING: ${candidate.username} selected in group room.`);
+  syncMasterControlPanel();
+}
+
+async function clearSelectedSpeaker() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  const liveState = getOrCreateGroupLiveState(groupId);
+  liveState.activeSpeaker = null;
+  if ($("masterSpeakerSelect")) $("masterSpeakerSelect").value = "";
+
+  await db.from("group_rounds").update({
+    current_speaker_id: null,
+    updated_at: new Date().toISOString()
+  }).eq("group_id", groupId);
+
+  await sendGroupControlEvent(groupId, { type: "speaker-cleared" });
+  window.updateModeratorSpotlightSpeaker?.(groupId, "");
+  toast("Speaker selection cleared.");
+  syncMasterControlPanel();
+}
+
+/* C. Question Management Handlers (SHOW QUESTION / HIDE QUESTION) */
+async function showPreviousQuestion() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  const { data: r } = await db.from("group_rounds").select("current_step").eq("group_id", groupId).single();
+  const nextStep = Math.max(0, Number(r?.current_step || 0) - 1);
+  const { error } = await db.from("group_rounds").update({
+    current_step: nextStep,
+    updated_at: new Date().toISOString()
+  }).eq("group_id", groupId);
+  if (error) return toast(error.message);
+
+  const liveState = getOrCreateGroupLiveState(groupId);
+  await sendGroupControlEvent(groupId, {
+    type: "question-visibility",
+    visible: liveState.questionVisible,
+    step: nextStep
+  });
+  await refreshRoomMonitor();
+}
+
+async function showNextQuestion() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  const [{ data: c }, { data: r }] = await Promise.all([
+    db.from("group_content").select("discussion_questions,unlock_steps").eq("group_id", groupId).single(),
+    db.from("group_rounds").select("current_step").eq("group_id", groupId).single()
+  ]);
+  const total = (c?.discussion_questions?.length || 0) + (c?.unlock_steps?.length || 0);
+  const nextStep = Number(r?.current_step || 0) + 1;
+  if (total > 0 && nextStep >= total) return toast("All questions have been reached.");
+
+  const { error } = await db.from("group_rounds").update({
+    current_step: nextStep,
+    updated_at: new Date().toISOString()
+  }).eq("group_id", groupId);
+  if (error) return toast(error.message);
+
+  const liveState = getOrCreateGroupLiveState(groupId);
+  await sendGroupControlEvent(groupId, {
+    type: "question-visibility",
+    visible: liveState.questionVisible,
+    step: nextStep
+  });
+  await refreshRoomMonitor();
+}
+
+async function showQuestionToGroup() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  const liveState = getOrCreateGroupLiveState(groupId);
+  liveState.questionVisible = true;
+
+  const { data: r } = await db.from("group_rounds").select("current_step,status").eq("group_id", groupId).single();
+  const step = Number(r?.current_step || 0);
+  if (r?.status === "waiting") {
+    await db.from("group_rounds").update({ status: "active", updated_at: new Date().toISOString() }).eq("group_id", groupId);
+  }
+
+  // Display question ONLY to the selected group without starting the timer
+  await sendGroupControlEvent(groupId, {
+    type: "question-visibility",
+    visible: true,
+    step
+  });
+  EventCues.questionDisplayed();
+  toast("Question displayed to selected group.");
+  await refreshRoomMonitor();
+}
+
+async function hideQuestionFromGroup() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  const liveState = getOrCreateGroupLiveState(groupId);
+  liveState.questionVisible = false;
+
+  const { data: r } = await db.from("group_rounds").select("current_step").eq("group_id", groupId).single();
+  await sendGroupControlEvent(groupId, {
+    type: "question-visibility",
+    visible: false,
+    step: Number(r?.current_step || 0)
+  });
+  toast("Question hidden from student screens (history preserved).");
+  syncMasterControlPanel();
+}
+
+/* D. Individual Presenter Timer Handlers (Immediate Timestamp Sync, Independent Per Group) */
+async function startExistingTimer() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  const liveState = getOrCreateGroupLiveState(groupId);
+  if (!liveState.activeSpeaker) {
+    return toast("Select an individual speaker before starting their presenter timer.");
+  }
+  if (liveState.timer.running) {
+    return toast("Presenter timer is already running.");
+  }
+
+  const sec = Math.max(10, Math.min(1800, Number($("duration")?.value) || 120));
+  const endsAt = Date.now() + sec * 1000;
+  liveState.timer = {
+    duration: sec,
+    remainingSeconds: sec,
+    endsAt,
+    running: true
+  };
+
+  await sendGroupControlEvent(groupId, {
+    type: "timer-update",
+    timer: liveState.timer
+  });
+
+  await db.from("group_rounds").update({
+    status: "active",
+    timer_seconds: sec,
+    timer_ends_at: new Date(endsAt).toISOString(),
+    updated_at: new Date().toISOString()
+  }).eq("group_id", groupId);
+
+  updateMonitorClocks();
+  toast(`Presenter timer started (${sec}s) for ${liveState.activeSpeaker.username}.`);
+}
+
+async function pauseExistingTimer() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  const liveState = getOrCreateGroupLiveState(groupId);
+  const rem = liveState.timer.running && liveState.timer.endsAt
+    ? Math.max(0, Math.ceil((liveState.timer.endsAt - Date.now()) / 1000))
+    : Number(liveState.timer.remainingSeconds || 0);
+
+  liveState.timer.running = false;
+  liveState.timer.endsAt = null;
+  liveState.timer.remainingSeconds = rem;
+
+  await sendGroupControlEvent(groupId, {
+    type: "timer-update",
+    timer: liveState.timer
+  });
+
+  await db.from("group_rounds").update({
+    timer_seconds: rem,
+    timer_ends_at: null,
+    updated_at: new Date().toISOString()
+  }).eq("group_id", groupId);
+
+  updateMonitorClocks();
+  toast("Presenter timer paused.");
+}
+
+async function resumeExistingTimer() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  const liveState = getOrCreateGroupLiveState(groupId);
+  if (liveState.timer.running) return;
+  const rem = Number(liveState.timer.remainingSeconds || 0);
+  if (rem <= 0) return toast("Timer is at 00:00. Reset before starting again.");
+
+  const endsAt = Date.now() + rem * 1000;
+  liveState.timer.running = true;
+  liveState.timer.endsAt = endsAt;
+
+  await sendGroupControlEvent(groupId, {
+    type: "timer-update",
+    timer: liveState.timer
+  });
+
+  await db.from("group_rounds").update({
+    status: "active",
+    timer_seconds: rem,
+    timer_ends_at: new Date(endsAt).toISOString(),
+    updated_at: new Date().toISOString()
+  }).eq("group_id", groupId);
+
+  updateMonitorClocks();
+  toast("Presenter timer resumed.");
+}
+
+async function resetExistingTimer() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  const sec = Math.max(10, Math.min(1800, Number($("duration")?.value) || 120));
+  const liveState = getOrCreateGroupLiveState(groupId);
+  liveState.timer = {
+    duration: sec,
+    remainingSeconds: sec,
+    endsAt: null,
+    running: false
+  };
+
+  await sendGroupControlEvent(groupId, {
+    type: "timer-update",
+    timer: liveState.timer
+  });
+
+  await db.from("group_rounds").update({
+    timer_seconds: sec,
+    timer_ends_at: null,
+    updated_at: new Date().toISOString()
+  }).eq("group_id", groupId);
+
+  updateMonitorClocks();
+  toast("Presenter timer reset.");
+}
+
+async function endPresenterResponse() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  const liveState = getOrCreateGroupLiveState(groupId);
+  const finishedSpeaker = liveState.activeSpeaker;
+
+  // Record answer if matched to a roster member
+  if (finishedSpeaker?.memberId) {
+    try {
+      const { data: r } = await db.from("group_rounds").select("current_step").eq("group_id", groupId).single();
+      await db.from("group_student_question_answers").upsert({
+        group_id: groupId,
+        member_id: finishedSpeaker.memberId,
+        question_index: Number(r?.current_step || 0),
+        answered_at: new Date().toISOString()
+      }, { onConflict: "group_id,member_id,question_index" });
+    } catch (_) {}
+  }
+
+  liveState.activeSpeaker = null;
+  liveState.timer.running = false;
+  liveState.timer.endsAt = null;
+  liveState.timer.remainingSeconds = 0;
+
+  if ($("masterSpeakerSelect")) $("masterSpeakerSelect").value = "";
+  window.updateModeratorSpotlightSpeaker?.(groupId, "");
+
+  await db.from("group_rounds").update({
+    current_speaker_id: null,
+    timer_seconds: 0,
+    timer_ends_at: null,
+    updated_at: new Date().toISOString()
+  }).eq("group_id", groupId);
+
+  await sendGroupControlEvent(groupId, { type: "speaker-cleared" });
+  await sendGroupControlEvent(groupId, { type: "timer-update", timer: liveState.timer });
+
+  toast(finishedSpeaker ? `Ended response for ${finishedSpeaker.username}.` : "Presenter response ended.");
+  await refreshRoomMonitor();
+}
+
+/* E. Evaluation & Certificate Quick Actions from Consolidated Controller */
+function jumpToEvaluationForSelectedGroup() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  if ($("scoreGroup")) {
+    $("scoreGroup").value = groupId;
+    loadGroupScore();
+  }
+  $("adminJudging")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function quickPublishSelectedGroupScore() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  if ($("scoreGroup") && $("scoreGroup").value !== groupId) {
+    $("scoreGroup").value = groupId;
+    await loadGroupScore();
+  }
+  await publishGroupScore();
+}
+
+async function toggleSelectedGroupCertificateAvailability() {
+  const groupId = getActiveMasterGroupId();
+  if (!groupId) return toast("Select a group first.");
+  const { data: existing } = await db.from("group_evaluations").select("*").eq("group_id", groupId).maybeSingle();
+  if (!existing) {
+    jumpToEvaluationForSelectedGroup();
+    return toast("Enter and save scores for this group before toggling certificate release.");
+  }
+  const nextPub = !existing.published;
+  const { error } = await db
+    .from("group_evaluations")
+    .update({ published: nextPub, updated_at: new Date().toISOString() })
+    .eq("group_id", groupId);
+  if (error) return toast(error.message);
+
+  if (nextPub) {
+    await sendGroupControlEvent(groupId, { type: "score-released" });
+    EventCues.scoreReleased();
+  }
+  toast(nextPub ? "Scores & certificate released to student room." : "Scores & certificate hidden from student room.");
+  await loadGroupScore();
+  await refreshRoomMonitor();
+}
+
+/* ================= LIVE TV SPOTLIGHT & SIX-ROOM MONITORING ================= */
+function renderVideoDashboardLayout() {
+  const activeGrid = $("activeGroupVideoGrid");
+  const compactGrid = $("compactGroupVideoGrid");
+  const detailsBox = $("spotlightGroupDetails");
+  if (!activeGrid || !compactGrid) return;
+
+  const groups = monitorSnapshot.groups || [];
+  if (!groups.length) return;
+
+  const activeId = getActiveMasterGroupId();
+  const activeGroup = groups.find(g => String(g.id) === activeId) || groups[0];
+  selectedSpotlightGroupId = String(activeGroup.id);
+
+  const activeRound = (monitorSnapshot.rounds || []).find(r => String(r.group_id) === String(activeGroup.id)) || {};
+  const activeContent = (monitorSnapshot.contents || []).find(c => String(c.group_id) === String(activeGroup.id)) || {};
+  const liveState = getOrCreateGroupLiveState(activeGroup.id);
+  const activeQuestions = [...(activeContent.discussion_questions || []), ...(activeContent.unlock_steps || [])];
+  const activeStep = Number(activeRound.current_step || 0);
+  const activeQuestionText = activeQuestions[activeStep] || "No question configured";
+
+  if ($("spotlightGroupTitle")) {
+    $("spotlightGroupTitle").textContent = `${activeGroup.group_name} · Currently Presenting`;
+  }
+  if ($("spotlightGroupBadge")) {
+    $("spotlightGroupBadge").textContent = (activeRound.status || "waiting").toUpperCase();
+  }
+
+  if (detailsBox) {
+    const spkName = liveState.activeSpeaker?.username || "No speaker selected";
+    detailsBox.innerHTML = `
+      <div class="speaker-now">
+        <strong>Active Respondent:</strong> ${escapeHTML(spkName)} ·
+        <strong>Question Display:</strong> ${liveState.questionVisible ? "Visible to Students" : "Hidden"} ·
+        <strong>Status:</strong> ${escapeHTML((activeRound.status || "waiting").toUpperCase())}
+      </div>
+      <div class="monitor-meta" style="margin-top:8px">
+        <strong>Current Question (${activeStep + 1}/${Math.max(activeQuestions.length, 1)}):</strong> ${escapeHTML(activeQuestionText)}
+      </div>`;
+  }
+
+  window.mountGroupVideoContainers?.(String(activeGroup.id), activeGrid, compactGrid, groups);
+}
+
+async function refreshRoomMonitor() {
+  const [
+    { data: groups, error: gErr },
+    { data: members, error: mErr },
+    { data: rounds, error: rErr },
+    { data: contents, error: cErr },
+    { data: progress, error: pErr },
+    { data: studentAnswers, error: saErr },
+    { data: evaluations, error: evErr }
+  ] = await Promise.all([
+    db.from("activity_groups").select("id,group_name,sort_order").order("sort_order"),
+    db.from("group_members").select("id,group_id,member_name,avatar,sort_order").order("sort_order"),
+    db.from("group_rounds").select("group_id,status,current_step,timer_seconds,timer_ends_at,current_speaker_id,balloon_active"),
+    db.from("group_content").select("group_id,discussion_questions,unlock_steps,hidden_concept"),
+    db.from("group_question_progress").select("group_id,question_index,is_answered"),
+    db.from("group_student_question_answers").select("group_id,question_index,member_id,answered_at"),
+    db.from("group_evaluations").select("group_id,total_score,published")
+  ]);
+
+  const err = gErr || mErr || rErr || cErr || pErr || saErr || evErr;
+  if (err) {
+    if ($("monitorUpdated")) $("monitorUpdated").textContent = "Could not load room overview: " + err.message;
+    return;
+  }
+
+  monitorSnapshot = {
+    groups: groups || [],
+    members: members || [],
+    rounds: rounds || [],
+    contents: contents || [],
+    progress: progress || [],
+    studentAnswers: studentAnswers || [],
+    evaluations: evaluations || []
+  };
+
+  if (!selectedSpotlightGroupId && monitorSnapshot.groups.length) {
+    selectedSpotlightGroupId = String(monitorSnapshot.groups[0].id);
+  }
+
+  const masterSel = $("masterGroupSelect");
+  if (masterSel && (groups || []).length) {
+    const curVal = masterSel.value || selectedSpotlightGroupId;
+    masterSel.innerHTML = (groups || []).map(g =>
+      `<option value="${escapeHTML(g.id)}" ${String(g.id) === String(curVal) ? "selected" : ""}>${escapeHTML(g.group_name)}</option>`
+    ).join("");
+    if (curVal) masterSel.value = String(curVal);
+  }
+
+  syncMasterControlPanel();
+  if ($("monitorUpdated")) {
+    $("monitorUpdated").textContent = "Last synced: " + new Date().toLocaleTimeString() + " · All 6 groups connected.";
+  }
+}
+
+function updateMonitorClocks() {
+  const activeGroupId = getActiveMasterGroupId();
+  const masterDisplay = $("masterTimerDisplay");
+  if (!masterDisplay || !activeGroupId) return;
+
+  const liveState = getOrCreateGroupLiveState(activeGroupId);
+  let left = Number(liveState.timer.remainingSeconds || 0);
+  if (liveState.timer.running && liveState.timer.endsAt) {
+    left = Math.max(0, Math.ceil((liveState.timer.endsAt - Date.now()) / 1000));
+  }
+
+  const formatted = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
+  if (liveState.timer.running && left === 0) {
+    masterDisplay.textContent = "TIME'S UP";
+    const key = "mod-" + activeGroupId + "-" + liveState.timer.endsAt;
+    if (!alarmedEnds.has(key)) {
+      alarmedEnds.add(key);
+      EventCues.timeUp();
+    }
+  } else {
+    masterDisplay.textContent = formatted;
+  }
+}
+
+function startRoomMonitor() {
+  if (monitorInterval) clearInterval(monitorInterval);
+  refreshRoomMonitor();
+  monitorInterval = setInterval(() => {
+    if (!$("admin").classList.contains("hidden")) {
+      refreshRoomMonitor();
+    }
+  }, 5000);
+  if (monitorClockInterval) clearInterval(monitorClockInterval);
+  monitorClockInterval = setInterval(updateMonitorClocks, 250);
+}
+
+async function loadAdmin() {
+  const { data: u } = await db.auth.getUser();
+  if (!u.user) return show("login");
+
+  const { data: role, error: roleErr } = await db
+    .from("moderators")
+    .select("user_id")
+    .eq("user_id", u.user.id)
+    .maybeSingle();
+  if (roleErr || !role) {
+    await db.auth.signOut();
+    toast("This account is not authorized as a moderator.");
+    return show("login");
+  }
+
+  const { data, error } = await db
+    .from("activity_groups")
+    .select("id,slug,group_name,sort_order")
+    .order("sort_order");
+  if (error) return toast(error.message);
+  adminGroups = data || [];
+
+  if (adminGroups.length && !selectedSpotlightGroupId) {
+    selectedSpotlightGroupId = String(adminGroups[0].id);
+  }
+
+  await loadCriteriaConfig();
+
+  const opts = adminGroups.map(g => `<option value="${g.id}">${escapeHTML(g.group_name)}</option>`).join("");
+  ["editGroup", "memberGroup", "scoreGroup", "masterGroupSelect"].forEach(id => {
+    const el = $(id);
+    if (el) el.innerHTML = opts;
+  });
+
+  if (selectedSpotlightGroupId) {
+    if ($("masterGroupSelect")) $("masterGroupSelect").value = selectedSpotlightGroupId;
+    if ($("scoreGroup")) $("scoreGroup").value = selectedSpotlightGroupId;
+  }
+
+  renderCriteriaEditor();
+  await loadEditor();
+  await loadMembers();
+  await loadGroupScore();
+  await renderQR();
+
+  returnToModeratorDashboard();
+  show("admin");
+  startRoomMonitor();
+
+  // Connect moderator simultaneously to all 6 LiveKit rooms + all 6 Supabase control channels
+  for (const g of adminGroups) {
+    ensureModeratorControlChannel(g.id).catch(() => {});
+  }
+  window.connectModeratorToAllGroups?.(adminGroups).catch(err =>
+    console.warn("Multi-room LiveKit connection notice:", err)
+  );
+}
+
+/* ================= CONTENT & ROSTER EDITORS ================= */
+async function loadEditor() {
+  const id = $("editGroup").value;
+  if (!id) return;
+  const g = adminGroups.find(x => String(x.id) === String(id));
+  const { data, error } = await db.from("group_content").select("*").eq("group_id", id).single();
+  if (error) return toast(error.message);
+  adminGroupContent[id] = data;
+  $("editName").value = g?.group_name || "";
+  $("editScenario").value = data.scenario || "";
+  $("editQuestions").value = (data.discussion_questions || []).join("\n");
+  $("editUnlocks").value = (data.unlock_steps || []).join("\n");
+  $("editConcept").value = data.hidden_concept || "";
+}
+
+async function saveContent() {
+  const id = $("editGroup").value;
+  const g = adminGroups.find(x => String(x.id) === String(id));
+  const name = $("editName").value.trim();
+  if (!name) return toast("Enter a group name.");
+
+  const content = {
+    group_id: id,
+    scenario: $("editScenario").value.trim(),
+    discussion_questions: $("editQuestions").value.split("\n").map(x => x.trim()).filter(Boolean),
+    unlock_steps: $("editUnlocks").value.split("\n").map(x => x.trim()).filter(Boolean),
+    hidden_concept: $("editConcept").value.trim(),
+    updated_at: new Date().toISOString()
+  };
+
+  const { error: e1 } = await db.from("activity_groups").update({ group_name: name }).eq("id", id);
+  if (e1) return toast(e1.message);
+  const { error: e2 } = await db.from("group_content").upsert(content, { onConflict: "group_id" });
+  if (e2) return toast(e2.message);
+
+  if (g) g.group_name = name;
+  toast("Saved to Supabase.");
+  await renderQR();
+  await refreshRoomMonitor();
+}
+
+async function loadMembers() {
+  const id = $("memberGroup").value;
+  if (!id) return;
+  const { data, error } = await db
+    .from("group_members")
+    .select("member_name,avatar,sort_order")
+    .eq("group_id", id)
+    .order("sort_order");
+  if (error) return toast(error.message);
+  $("memberEditor").value = (data || []).map(m => m.member_name).join("\n");
+}
+
+async function saveMembers() {
+  const id = $("memberGroup").value;
+  const lines = $("memberEditor").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  if (!id) return toast("Choose a group first.");
+  if (!lines.length) return toast("Enter at least one student name.");
+
+  const roster = lines.map((line, i) => ({
+    group_id: id,
+    member_name: line.split("|")[0].trim(),
+    avatar: "",
+    sort_order: i + 1
+  })).filter(x => x.member_name);
+
+  const { error: deleteError } = await db.from("group_members").delete().eq("group_id", id);
+  if (deleteError) return toast("Could not replace the roster: " + deleteError.message);
+
+  const { error: insertError } = await db.from("group_members").insert(roster);
+  if (insertError) return toast("Could not save roster: " + insertError.message);
+
+  toast(roster.length + " roster names saved.");
+  await loadMembers();
+  await refreshRoomMonitor();
+}
+
+/* ================= QR CODE MANAGEMENT ================= */
+async function renderQR() {
+  const targetGrid = $("groupQRManagementGrid");
+  if (!targetGrid) return;
+  const list = adminGroups.length ? adminGroups : GROUPS.map(g => ({ slug: g.slug, group_name: g.name }));
+  targetGrid.innerHTML = list.map(g => `
+    <div class="panel" style="text-align:center">
+      <h3>${escapeHTML(g.group_name)}</h3>
+      <div class="qr" id="qr-${escapeHTML(g.slug)}"></div>
+      <p class="statusline" style="margin:8px 0">Scan to open ${escapeHTML(g.group_name)}</p>
+      <button class="secondary full" type="button" onclick="copyLink('${escapeHTML(g.slug)}')">Copy Room Link</button>
+    </div>`
+  ).join("");
+
+  list.forEach(g => {
+    const box = $("qr-" + g.slug);
+    if (box && window.QRCode) {
+      box.innerHTML = "";
+      new QRCode(box, {
+        text: urlForGroup(g.slug),
+        width: 150,
+        height: 150,
+        colorDark: "#0D0D0D",
+        colorLight: "#FAFAFA",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+  });
+}
+
+async function copyLink(slug) {
+  try {
+    await navigator.clipboard.writeText(urlForGroup(slug));
+    toast("Room link copied.");
+  } catch (e) {
+    toast(urlForGroup(slug));
+  }
+}
+
+/* ================= EVALUATION & CERTIFICATE GENERATION ================= */
+const SCORE_CRITERIA = [
+  { key: "understanding", label: "Understanding of the Concept", description: "Demonstrates a clear understanding of the assigned topic and its key ideas.", max: 5 },
+  { key: "analysis", label: "Analysis of the Situation", description: "Carefully examines the given classroom situation and identifies the important issue.", max: 4 },
+  { key: "responses", label: "Responses to Guide Questions", description: "Gives relevant, logical, and meaningful answers to the guide questions.", max: 3 },
+  { key: "participation", label: "Group Participation", description: "Shows cooperation and active contribution among group members.", max: 2 },
+  { key: "clarity", label: "Clarity of Presentation", description: "Presents ideas clearly and in an organized manner.", max: 1 }
+];
+const SCORE_MAX = () => SCORE_CRITERIA.reduce((sum, c) => sum + Number(c.max || 0), 0);
+let cachedGroupScores = {};
+
+async function loadCriteriaConfig() {
+  try {
+    const { data, error } = await db
+      .from("group_evaluation_criteria")
+      .select("id,title,description,max_points")
+      .eq("is_active", true)
+      .order("display_order");
+    if (error) throw error;
+    if (data?.length === 5) {
+      data.forEach(row => {
+        const c = SCORE_CRITERIA.find(x => x.key === row.id);
+        if (c) {
+          c.label = row.title;
+          c.description = row.description || "";
+          c.max = Number(row.max_points);
+        }
+      });
+    }
+  } catch (_) {}
+  renderScoringCriteria();
+}
+
+function renderScoringCriteria() {
+  const grid = $("scoringCriteriaGrid");
+  if (!grid) return;
+  grid.innerHTML = SCORE_CRITERIA.map((c, i) => `
+    <label class="criterion">
+      <span>${i + 1}. ${escapeHTML(c.label)} <b>${c.max} points</b></span>
+      <small>${escapeHTML(c.description)}</small>
+      <input id="score-${c.key}" type="number" min="0" max="${c.max}" step="1" value="0">
+    </label>`
+  ).join("");
+  SCORE_CRITERIA.forEach(c => $("score-" + c.key)?.addEventListener("input", updateScorePreview));
+}
+
+function toggleCriteriaEditor() {
+  $("criteriaEditor")?.classList.toggle("hidden");
+  renderCriteriaEditor();
+}
+
+function renderCriteriaEditor() {
+  const host = $("criteriaEditRows");
+  if (!host) return;
+  host.innerHTML = SCORE_CRITERIA.map((c, i) => `
+    <div style="display:contents">
+      <input id="criterion-label-${c.key}" value="${escapeHTML(c.label)}" aria-label="Criterion ${i + 1} name">
+      <input id="criterion-description-${c.key}" value="${escapeHTML(c.description)}" aria-label="Criterion ${i + 1} description">
+      <input id="criterion-max-${c.key}" type="number" min="1" max="15" step="1" value="${c.max}" aria-label="Criterion ${i + 1} max points">
+    </div>`
+  ).join("");
+}
+
+async function saveCriteriaEdits() {
+  const status = $("criteriaEditStatus");
+  try {
+    const updated = SCORE_CRITERIA.map(c => ({
+      ...c,
+      label: $("criterion-label-" + c.key).value.trim(),
+      description: $("criterion-description-" + c.key).value.trim(),
+      max: Number($("criterion-max-" + c.key).value)
+    }));
+    if (updated.some(c => !c.label || !c.description || !Number.isInteger(c.max) || c.max < 1)) {
+      return toast("Enter a name, description, and positive whole-number maximum for every criterion.");
+    }
+    if (updated.reduce((a, c) => a + c.max, 0) !== 15) {
+      return toast("The five maximum scores must add up to exactly 15 points.");
+    }
+    const rows = updated.map((c, i) => ({
+      id: c.key,
+      title: c.label,
+      description: c.description,
+      max_points: c.max,
+      display_order: i + 1,
+      is_active: true
+    }));
+    const { error } = await db.from("group_evaluation_criteria").upsert(rows, { onConflict: "id" });
+    if (error) throw error;
+    updated.forEach((c, i) => Object.assign(SCORE_CRITERIA[i], c));
+    renderScoringCriteria();
+    renderCriteriaEditor();
+    updateScorePreview();
+    if (status) status.textContent = "Criteria saved (15 points total).";
+    toast("Evaluation criteria updated.");
+  } catch (e) {
+    if (status) status.textContent = "Could not save criteria: " + e.message;
+  }
+}
+
+function scoreGroupId() { return $("scoreGroup")?.value || ""; }
+function currentScoreValues() {
+  return Object.fromEntries(SCORE_CRITERIA.map(c => [c.key, Number($("score-" + c.key)?.value || 0)]));
+}
+function scoreTotal(v) {
+  return SCORE_CRITERIA.reduce((sum, c) => sum + Number(v[c.key] || 0), 0);
+}
+function updateScorePreview() {
+  const v = currentScoreValues();
+  let valid = true;
+  SCORE_CRITERIA.forEach(c => {
+    if (v[c.key] < 0 || v[c.key] > c.max || !Number.isFinite(v[c.key])) valid = false;
+  });
+  $("scoreTotalPreview").textContent = scoreTotal(v) + " / " + SCORE_MAX();
+  return valid;
+}
+
+async function loadGroupScore() {
+  const id = scoreGroupId();
+  if (!id) return;
+  const { data, error } = await db.from("group_evaluations").select("*").eq("group_id", id).maybeSingle();
+  if (error) {
+    $("scoreSaveStatus").textContent = "Could not load score: " + error.message;
+    return;
+  }
+  cachedGroupScores[id] = data || null;
+  const v = data?.criteria_scores || {};
+  SCORE_CRITERIA.forEach(c => {
+    const field = $("score-" + c.key);
+    if (field) field.value = v[c.key] ?? 0;
+  });
+  $("scoreFeedback").value = data?.feedback || "";
+  updateScorePreview();
+  $("scoreSaveStatus").textContent = data?.published
+    ? "Released live to the student room. Certificate download is unlocked."
+    : data
+      ? "Saved as draft. Certificate download remains hidden until released."
+      : "No evaluation saved for this group yet.";
+}
+
+async function saveGroupScoreDraft() {
+  const id = scoreGroupId();
+  if (!id) return toast("Choose a group first.");
+  if (!updateScorePreview()) return toast("Enter scores within each criterion's point limit.");
+  const criteria_scores = currentScoreValues();
+  const total = scoreTotal(criteria_scores);
+  const row = {
+    group_id: id,
+    criteria_scores,
+    total_score: total,
+    feedback: $("scoreFeedback").value.trim(),
+    published: false,
+    updated_at: new Date().toISOString()
+  };
+  const { error } = await db.from("group_evaluations").upsert(row, { onConflict: "group_id" });
+  if (error) return toast("Could not save draft: " + error.message);
+  cachedGroupScores[id] = row;
+  $("scoreSaveStatus").textContent = "Draft scores saved (certificate remains hidden until released).";
+  toast("Draft scores saved.");
+  await refreshRoomMonitor();
+}
+
+async function publishGroupScore() {
+  const id = scoreGroupId();
+  if (!id) return toast("Choose a group first.");
+  if (!updateScorePreview()) return toast("Enter scores within each criterion's point limit.");
+  const criteria_scores = currentScoreValues();
+  const total = scoreTotal(criteria_scores);
+  const row = {
+    group_id: id,
+    criteria_scores,
+    total_score: total,
+    feedback: $("scoreFeedback").value.trim(),
+    published: true,
+    updated_at: new Date().toISOString()
+  };
+  const { error } = await db.from("group_evaluations").upsert(row, { onConflict: "group_id" });
+  if (error) return toast("Could not release score: " + error.message);
+  cachedGroupScores[id] = row;
+  $("scoreSaveStatus").textContent = "Scores released live! Students in this group can now download their certificate.";
+  await sendGroupControlEvent(id, { type: "score-released" });
+  EventCues.scoreReleased();
+  toast("Scores released and certificate unlocked for students.");
+  await refreshRoomMonitor();
+}
+
+async function unpublishGroupScore() {
+  const id = scoreGroupId();
+  if (!id) return toast("Choose a group first.");
+  const { error } = await db
+    .from("group_evaluations")
+    .update({ published: false, updated_at: new Date().toISOString() })
+    .eq("group_id", id);
+  if (error) return toast("Could not hide scores: " + error.message);
+  $("scoreSaveStatus").textContent = "Scores hidden. Certificate download is locked.";
+  toast("Scores hidden from student room.");
+  await refreshRoomMonitor();
+}
+
+function certificateMarkup(data) {
+  const safe = x => escapeHTML(String(x ?? ""));
+  const s = data.score;
+  const v = s.criteria_scores || {};
+  const rows = SCORE_CRITERIA.map(c =>
+    `<tr><td><strong>${safe(c.label)}</strong><br><small style="color:#433075">${safe(c.description)}</small></td><td style="text-align:right;white-space:nowrap">${Number(v[c.key] || 0)} / ${c.max}</td></tr>`
+  ).join("");
+  const names = data.members.length
+    ? data.members.map(m => `<span>${safe(m.member_name)}</span>`).join("")
+    : "<span>Group Participant</span>";
+
+  return `
+    <div class="certificate-card">
+      <div class="certificate-kicker">The Crown of Every Voice</div>
+      <div class="shine-line"></div>
+      <div class="certificate-title">Certificate of Recognition</div>
+      <div class="certificate-description">This certificate is presented to</div>
+      <div class="certificate-group">${safe(data.group.group_name)}</div>
+      <div class="certificate-description">In recognition of thoughtful participation, meaningful understanding of gender-responsive and inclusive education, and the group's effort to promote fairness, respect, and belonging for every learner.</div>
+      <div class="certificate-score">${Number(s.total_score || 0)} <small style="font-size:16px">/ ${SCORE_MAX()} points</small></div>
+      <div class="certificate-kicker">Participants</div>
+      <div class="certificate-names">${names}</div>
+      <table class="certificate-rubric">
+        ${rows}
+        <tr><td><strong>Total score</strong></td><td style="text-align:right"><strong>${Number(s.total_score || 0)} / ${SCORE_MAX()}</strong></td></tr>
+      </table>
+      ${s.feedback ? `<p class="certificate-description"><strong>Commendation:</strong> ${safe(s.feedback)}</p>` : ""}
+      <div class="certificate-footer">
+        <span>Moderator</span>
+        <span>Date: ${new Date(s.updated_at || Date.now()).toLocaleDateString()}</span>
+      </div>
+    </div>`;
+}
+
+/* ================= INITIALIZATION ================= */
+async function init() {
+  renderHome();
+  await loadCriteriaConfig();
+  const params = new URLSearchParams(location.search);
+  const slug = params.get("group");
+  const isStudentQR = Boolean(slug && GROUPS.some(g => g.slug === slug));
+
+  if (isStudentQR) openEntry(slug);
+
+  if (!navigator.onLine) {
+    $("connection").textContent = "Offline: check your internet connection";
+  } else {
+    try {
+      const check = await Promise.race([
+        db.from("activity_groups").select("id").limit(1),
+        new Promise((_, reject) => setTimeout(() => reject(new Error("Supabase request timed out")), 12000))
+      ]);
+      if (check.error) {
+        $("connection").textContent = "Database error: " + check.error.message;
+      } else {
+        $("connection").textContent = "Connected to Supabase";
+      }
+    } catch (e) {
+      $("connection").textContent = "Connection failed: " + (e?.message || String(e));
+    }
+  }
+
+  if (!isStudentQR) {
+    const { data, error } = await db.auth.getSession();
+    if (!error && data.session) {
+      const { data: role, error: roleError } = await db
+        .from("moderators")
+        .select("user_id")
+        .eq("user_id", data.session.user.id)
+        .maybeSingle();
+      if (!roleError && role) await loadAdmin();
+    }
+  }
+
+  db.auth.onAuthStateChange(event => {
+    if (event === "SIGNED_OUT" && !$("admin").classList.contains("hidden")) show("home");
+  });
+}
+
+window.addEventListener("online", () => { $("connection").textContent = "Online"; });
+window.addEventListener("offline", () => { $("connection").textContent = "Offline"; });
+
+init();
+</script>
+
+<!-- CENTRALIZED LIVEKIT CAMERA BROADCASTING & SIX-ROOM MONITORING MODULE -->
+<script type="module">
+import {
+  Room,
+  RoomEvent,
+  Track,
+  TokenSource
+} from "https://esm.sh/livekit-client@2";
+
+/* LIVEKIT CONFIGURATION */
+const LIVEKIT_TOKEN_SERVER_ID = "activityproper-18de10";
+const LIVEKIT_SERVER_URL = "wss://activity-proper-t4hz4zng.livekit.cloud";
+const tokenSource = TokenSource.developmentTokenServer(LIVEKIT_TOKEN_SERVER_ID);
+
+let liveKitRoom = null;
+let liveKitRole = null;
+let liveKitConnectedGroupId = null;
+let liveKitCameraOn = false;
+let liveKitMicOn = false;
+
+const participantTiles = new Map();
+const moderatorRooms = new Map();
+const groupVideoGrids = new Map();
+
+function liveKitStatus(message) {
+  const id = liveKitRole === "moderator" ? "moderatorMediaStatus" : "studentLiveKitStatus";
+  const el = document.getElementById(id);
+  if (el) el.textContent = message;
+}
+
+function liveKitRoomName(groupId) {
+  return "crown-group-" + String(groupId).replace(/[^a-zA-Z0-9_-]/g, "");
+}
+
+function liveKitContainer() {
+  return document.getElementById("studentVideoGrid");
+}
+
+function getLocalParticipantDisplayName(role) {
+  if (role === "moderator") return "Moderator";
+  if (window.crownVerifiedMemberName) {
+    return String(window.crownVerifiedMemberName);
+  }
+  return "Participant";
+}
+
+function getFullscreenElement() {
+  return document.fullscreenElement || document.webkitFullscreenElement || null;
+}
+
+async function toggleTileFullscreen(tile) {
+  try {
+    if (getFullscreenElement() === tile) {
+      if (document.exitFullscreen) await document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } else {
+      if (tile.requestFullscreen) await tile.requestFullscreen();
+      else if (tile.webkitRequestFullscreen) tile.webkitRequestFullscreen();
+    }
+  } catch (err) {
+    console.warn("Fullscreen request failed:", err);
+  }
+  updateFullscreenButtonLabels();
+}
+
+function updateFullscreenButtonLabels() {
+  const fsEl = getFullscreenElement();
+  document.querySelectorAll(".livekit-tile").forEach(tile => {
+    const btn = tile.querySelector(".livekit-fs-btn");
+    if (btn) btn.textContent = fsEl === tile ? "Exit Fullscreen" : "Fullscreen";
+  });
+}
+
+document.addEventListener("fullscreenchange", updateFullscreenButtonLabels);
+document.addEventListener("webkitfullscreenchange", updateFullscreenButtonLabels);
+
+function updateTileStatusBadges(tile, participant, state = {}) {
+  if (!tile) return;
+  const badges = tile.querySelector(".livekit-tile-badges");
+  const camOn = state.cameraOn ?? participant.isCameraEnabled ?? false;
+  const micOn = state.microphoneOn ?? participant.isMicrophoneEnabled ?? false;
+  const connLabel = state.connectionStatus || (participant.connectionQuality === "lost" ? "Reconnecting" : "Connected");
+  const isDisconnected = Boolean(state.graceDisconnected);
+
+  if (badges) {
+    badges.innerHTML = `
+      <span class="tile-tag ${camOn ? "" : "warn"}">${camOn ? "Camera: On" : "Camera: Off"}</span>
+      <span class="tile-tag ${micOn ? "" : "warn"}">${micOn ? "Mic: On" : "Mic: Off"}</span>
+      <span class="tile-tag ${isDisconnected ? "warn" : ""}">${connLabel}</span>
+    `;
+  }
+
+  const placeholder = tile.querySelector(".media-placeholder");
+  if (placeholder) {
+    const displayName = participant.name || participant.identity || "Participant";
+    placeholder.textContent = isDisconnected
+      ? `${displayName} · Disconnected`
+      : `${displayName} · Camera off`;
+  }
+}
+
+function removeParticipantTile(identity, targetMap = participantTiles) {
+  const tile = targetMap.get(identity);
+  if (tile) {
+    if (getFullscreenElement() === tile) {
+      document.exitFullscreen?.().catch(() => {});
+    }
+    tile.remove();
+  }
+  targetMap.delete(identity);
+}
+
+/* Centralized One-Participant-One-Tile Factory (Prevents Duplicate Tiles) */
+function getParticipantTile(participant, isLocal = false, containerOverride = null, mapOverride = participantTiles) {
+  const identity = participant.identity;
+
+  if (mapOverride.has(identity)) {
+    const existing = mapOverride.get(identity);
+    const label = existing.querySelector(".livekit-tile-name");
+    const baseName = participant.name || identity;
+    existing.dataset.participantName = baseName;
+    if (label) {
+      label.textContent = isLocal ? `${baseName} (You)` : baseName;
+    }
+    if (containerOverride && existing.parentElement !== containerOverride) {
+      containerOverride.appendChild(existing);
+    }
+    updateTileStatusBadges(existing, participant);
+    return existing;
+  }
+
+  const tile = document.createElement("div");
+  tile.className = "livekit-tile";
+  tile.dataset.identity = identity;
+  const baseName = participant.name || identity;
+  tile.dataset.participantName = baseName;
+
+  const placeholder = document.createElement("div");
+  placeholder.className = "media-placeholder";
+  placeholder.style.aspectRatio = "16/9";
+  placeholder.textContent = `${baseName} · Camera off`;
+
+  const bar = document.createElement("div");
+  bar.className = "livekit-tile-bar";
+
+  const name = document.createElement("div");
+  name.className = "livekit-tile-name";
+  name.textContent = isLocal ? `${baseName} (You)` : baseName;
+
+  const fsBtn = document.createElement("button");
+  fsBtn.type = "button";
+  fsBtn.className = "livekit-fs-btn";
+  fsBtn.textContent = "Fullscreen";
+  fsBtn.addEventListener("click", ev => {
+    ev.stopPropagation();
+    toggleTileFullscreen(tile);
+  });
+
+  tile.addEventListener("dblclick", () => toggleTileFullscreen(tile));
+
+  const badges = document.createElement("div");
+  badges.className = "livekit-tile-badges";
+
+  bar.appendChild(name);
+  bar.appendChild(fsBtn);
+  tile.appendChild(placeholder);
+  tile.appendChild(bar);
+  tile.appendChild(badges);
+
+  const dest = containerOverride || liveKitContainer();
+  dest?.appendChild(tile);
+  mapOverride.set(identity, tile);
+  updateTileStatusBadges(tile, participant);
+
+  return tile;
+}
+
+function addParticipantTrack(track, participant, isLocal = false, containerOverride = null, mapOverride = participantTiles) {
+  const tile = getParticipantTile(participant, isLocal, containerOverride, mapOverride);
+
+  if (track.kind === Track.Kind.Video) {
+    tile.querySelectorAll("video").forEach(v => v.remove());
+    const placeholder = tile.querySelector(".media-placeholder");
+    if (placeholder) placeholder.style.display = "none";
+
+    const element = track.attach();
+    element.autoplay = true;
+    element.playsInline = true;
+    if (isLocal) {
+      element.muted = true;
+      element.style.transform = "scaleX(-1)";
+    } else {
+      element.style.transform = "none";
+    }
+    tile.insertBefore(element, tile.firstChild);
+    element.play?.().catch(() => {});
+    updateTileStatusBadges(tile, participant, { cameraOn: true });
+  } else if (track.kind === Track.Kind.Audio && !isLocal) {
+    tile.querySelectorAll("audio").forEach(a => a.remove());
+    const element = track.attach();
+    element.autoplay = true;
+    element.style.display = "none";
+    tile.appendChild(element);
+    element.play?.().catch(() => {});
+    updateTileStatusBadges(tile, participant, { microphoneOn: true });
+  }
+}
+
+function removeParticipantTrack(track, participant, isLocal = false, mapOverride = participantTiles) {
+  track.detach().forEach(el => {
+    if (el.id !== "studentLocalVideo") el.remove();
+  });
+  const tile = mapOverride.get(participant.identity);
+  if (!tile) return;
+
+  if (track.kind === Track.Kind.Video) {
+    const placeholder = tile.querySelector(".media-placeholder");
+    if (placeholder && !tile.querySelector("video")) {
+      placeholder.style.display = "grid";
+    }
+    updateTileStatusBadges(tile, participant, { cameraOn: false });
+  } else if (track.kind === Track.Kind.Audio) {
+    updateTileStatusBadges(tile, participant, { microphoneOn: false });
+  }
+}
+
+function syncStudentControlsUI() {
+  const video = document.getElementById("studentLocalVideo");
+  const placeholder = document.getElementById("studentMediaPlaceholder");
+  const publication = liveKitRoom?.localParticipant?.getTrackPublication(Track.Source.Camera);
+
+  if (liveKitCameraOn && publication?.track && video) {
+    publication.track.attach(video);
+    video.classList.remove("hidden");
+    placeholder?.classList.add("hidden");
+    video.play().catch(() => {});
+  } else if (video) {
+    publication?.track?.detach(video);
+    video.srcObject = null;
+    video.classList.add("hidden");
+    placeholder?.classList.remove("hidden");
+  }
+
+  const camBtn = document.getElementById("studentCameraToggle");
+  if (camBtn) camBtn.textContent = liveKitCameraOn ? "Turn camera off" : "Turn camera on";
+
+  const camState = document.getElementById("studentCameraState");
+  if (camState) {
+    camState.textContent = liveKitCameraOn ? "Camera on" : "Camera off";
+    camState.classList.toggle("on", liveKitCameraOn);
+  }
+
+  const micBtn = document.getElementById("studentMicToggle");
+  if (micBtn) micBtn.textContent = liveKitMicOn ? "Turn microphone off" : "Turn microphone on";
+
+  const micState = document.getElementById("studentMicState");
+  if (micState) {
+    micState.textContent = liveKitMicOn ? "Microphone on" : "Microphone off";
+    micState.classList.toggle("on", liveKitMicOn);
+  }
+
+  const mediaStatus = document.getElementById("studentMediaStatus");
+  if (mediaStatus) {
+    if (liveKitCameraOn || liveKitMicOn) {
+      const active = [liveKitCameraOn ? "camera" : "", liveKitMicOn ? "microphone" : ""].filter(Boolean).join(" and ");
+      mediaStatus.textContent = `Your ${active} is active in your group room.`;
+    } else {
+      mediaStatus.textContent = "Camera and microphone are off. Turn them on manually when ready.";
+    }
+  }
+
+  window.reportStudentMediaState?.(liveKitCameraOn, liveKitMicOn);
+}
+
+async function disconnectStudentLiveKit() {
+  if (getFullscreenElement()) {
+    document.exitFullscreen?.().catch(() => {});
+  }
+  if (liveKitRoom) {
+    const oldRoom = liveKitRoom;
+    liveKitRoom = null;
+    try { await oldRoom.disconnect(); } catch (_) {}
+  }
+  participantTiles.forEach(tile => tile.remove());
+  participantTiles.clear();
+  liveKitCameraOn = false;
+  liveKitMicOn = false;
+  liveKitConnectedGroupId = null;
+  if (liveKitRole === "student") {
+    syncStudentControlsUI();
+    liveKitRole = null;
+  }
+}
+
+async function disconnectAllModeratorRooms() {
+  for (const [, state] of moderatorRooms.entries()) {
+    state.graceTimers.forEach(t => clearTimeout(t));
+    state.graceTimers.clear();
+    try { await state.room?.disconnect(); } catch (_) {}
+  }
+  moderatorRooms.clear();
+  groupVideoGrids.clear();
+}
+
+async function disconnectLiveKit() {
+  await disconnectStudentLiveKit();
+  await disconnectAllModeratorRooms();
+}
+
+function renderExistingParticipants(activeRoom) {
+  if (liveKitRole === "student" && activeRoom.localParticipant) {
+    getParticipantTile(activeRoom.localParticipant, true);
+  }
+  activeRoom.remoteParticipants.forEach(participant => {
+    // Ignore moderator observers in student tile list unless they publish media
+    if (String(participant.identity || "").startsWith("moderator-")) return;
+    getParticipantTile(participant, false);
+    participant.trackPublications.forEach(pub => {
+      if (pub.isSubscribed && pub.track) {
+        addParticipantTrack(pub.track, participant, false);
+      }
+    });
+  });
+}
+
+async function connectStudentLiveKit(groupId) {
+  if (!groupId) throw new Error("No group was selected.");
+  if (liveKitRoom && liveKitRole === "student" && String(liveKitConnectedGroupId) === String(groupId)) {
+    return liveKitRoom;
+  }
+
+  await disconnectStudentLiveKit();
+  liveKitRole = "student";
+  liveKitConnectedGroupId = String(groupId);
+
+  const container = liveKitContainer();
+  if (container) container.innerHTML = "";
+  liveKitStatus("Connecting to group video room…");
+
+  const identity = window.crownStudentIdentity || ("student-" + crypto.randomUUID());
+  const displayName = getLocalParticipantDisplayName("student");
+
+  const result = await tokenSource.fetch({
+    roomName: liveKitRoomName(groupId),
+    participantIdentity: identity,
+    participantName: displayName
+  });
+
+  if (
+    result.serverUrl &&
+    result.serverUrl.replace(/\/+$/, "") !== LIVEKIT_SERVER_URL.replace(/\/+$/, "")
+  ) {
+    throw new Error("The token server returned a different LiveKit URL.");
+  }
+
+  const newRoom = new Room({ adaptiveStream: true, dynacast: true });
+  liveKitRoom = newRoom;
+
+  newRoom.on(RoomEvent.ParticipantConnected, participant => {
+    if (String(participant.identity || "").startsWith("moderator-")) return;
+    getParticipantTile(participant, false);
+    liveKitStatus("Connected to group video room.");
+  });
+
+  newRoom.on(RoomEvent.TrackSubscribed, (track, publication, participant) => {
+    if (String(participant.identity || "").startsWith("moderator-")) return;
+    addParticipantTrack(track, participant, false);
+  });
+
+  newRoom.on(RoomEvent.TrackUnsubscribed, (track, publication, participant) => {
+    removeParticipantTrack(track, participant, false);
+  });
+
+  newRoom.on(RoomEvent.LocalTrackPublished, publication => {
+    if (publication.track) {
+      addParticipantTrack(publication.track, newRoom.localParticipant, true);
+      syncStudentControlsUI();
+    }
+  });
+
+  newRoom.on(RoomEvent.LocalTrackUnpublished, publication => {
+    if (publication.track) {
+      removeParticipantTrack(publication.track, newRoom.localParticipant, true);
+      syncStudentControlsUI();
+    }
+  });
+
+  newRoom.on(RoomEvent.ActiveSpeakersChanged, speakers => {
+    const activeIds = new Set(speakers.map(s => s.identity));
+    participantTiles.forEach((tile, id) => {
+      tile.classList.toggle("speaking", activeIds.has(id));
+    });
+  });
+
+  newRoom.on(RoomEvent.ParticipantDisconnected, participant => {
+    removeParticipantTile(participant.identity);
+  });
+
+  newRoom.on(RoomEvent.Disconnected, () => {
+    if (liveKitRoom === newRoom) {
+      liveKitRoom = null;
+      liveKitCameraOn = false;
+      liveKitMicOn = false;
+      liveKitConnectedGroupId = null;
+      participantTiles.forEach(tile => tile.remove());
+      participantTiles.clear();
+      syncStudentControlsUI();
+      liveKitStatus("Disconnected from group video room.");
+    }
+  });
+
+  await newRoom.connect(LIVEKIT_SERVER_URL, result.participantToken);
+  renderExistingParticipants(newRoom);
+
+  const count = Array.from(newRoom.remoteParticipants.values()).filter(
+    p => !String(p.identity || "").startsWith("moderator-")
+  ).length;
+  liveKitStatus(
+    count > 0
+      ? `Connected (${count} other student${count === 1 ? "" : "s"} in room).`
+      : "Connected to group video room."
+  );
+  return newRoom;
+}
+
+/* ================= SIX SIMULTANEOUS MODERATOR LIVEKIT CONNECTIONS ================= */
+function createGroupVideoGridElement(group) {
+  const grid = document.createElement("div");
+  grid.className = "livekit-video-grid group-mini-tiles";
+  grid.dataset.groupId = String(group.id);
+  return grid;
+}
+
+function syncGroupTilesIntoGrid(groupId, grid) {
+  const state = moderatorRooms.get(String(groupId));
+  if (!state || !grid) return;
+
+  const activeSpeakerName = (state.currentSpeakerName || "").toLowerCase();
+
+  // Remove stale children no longer in state.tiles
+  Array.from(grid.children).forEach(child => {
+    const id = child.dataset?.identity;
+    if (id && !state.tiles.has(id)) child.remove();
+  });
+
+  if (state.tiles.size === 0) {
+    if (!grid.querySelector(".empty-group-note")) {
+      grid.innerHTML = `<div class="statusline empty-group-note" style="padding:10px">No active student cameras in this room yet.</div>`;
+    }
+    return;
+  }
+
+  grid.querySelector(".empty-group-note")?.remove();
+
+  // Move existing participant tiles without destroying attached <video> elements
+  state.tiles.forEach(tile => {
+    const pName = (tile.dataset.participantName || "").toLowerCase();
+    const isSpeaker = Boolean(activeSpeakerName && pName === activeSpeakerName);
+    tile.classList.toggle("spotlight-speaker", isSpeaker);
+    if (tile.parentElement !== grid) {
+      grid.appendChild(tile);
+    }
+  });
+}
+
+window.mountGroupVideoContainers = function(activeGroupId, spotlightGridEl, compactGridEl, groupsList) {
+  if (!spotlightGridEl || !compactGridEl) return;
+  compactGridEl.innerHTML = "";
+
+  const groups = Array.isArray(groupsList) && groupsList.length
+    ? groupsList
+    : GROUPS.map((g, idx) => ({ id: String(idx + 1), group_name: g.name }));
+
+  const activeGroup = groups.find(g => String(g.id) === String(activeGroupId)) || groups[0];
+  const otherGroups = groups.filter(g => String(g.id) !== String(activeGroup?.id));
+
+  if (activeGroup) {
+    let activeGrid = groupVideoGrids.get(String(activeGroup.id));
+    if (!activeGrid) {
+      activeGrid = createGroupVideoGridElement(activeGroup);
+      groupVideoGrids.set(String(activeGroup.id), activeGrid);
+    }
+    if (activeGrid.parentElement !== spotlightGridEl) {
+      spotlightGridEl.innerHTML = "";
+      spotlightGridEl.appendChild(activeGrid);
+    }
+    syncGroupTilesIntoGrid(activeGroup.id, activeGrid);
+  }
+
+  otherGroups.forEach(g => {
+    const gid = String(g.id);
+    const state = moderatorRooms.get(gid);
+    const connState = state?.connectionStatus || "Connecting";
+    const round = (typeof monitorSnapshot !== "undefined" ? monitorSnapshot.rounds : []).find(r => String(r.group_id) === gid);
+    const isCompleted = round?.status === "finished";
+    const isDisconnected = /disconnected|failed|reconnecting/i.test(connState);
+
+    const panel = document.createElement("div");
+    panel.className = "group-monitor-panel"
+      + (isCompleted ? " is-completed-group" : "")
+      + (isDisconnected ? " is-disconnected-group" : "");
+
+    const details = document.createElement("details");
+    details.className = "group-mobile-collapse";
+    details.open = true;
+
+    const summary = document.createElement("summary");
+    summary.className = "group-panel-mobile-summary";
+    summary.innerHTML = `<span>${escapeHTML(g.group_name)}</span><span>${escapeHTML(isCompleted ? "Done" : connState)}</span>`;
+
+    const body = document.createElement("div");
+    body.className = "group-panel-body";
+
+    const head = document.createElement("div");
+    head.className = "group-panel-head";
+    head.innerHTML = `
+      <span class="group-panel-title">${escapeHTML(g.group_name)}</span>
+      <span class="badge">${escapeHTML(isCompleted ? "Done" : connState)}</span>
+    `;
+
+    const focusBtn = document.createElement("button");
+    focusBtn.type = "button";
+    focusBtn.className = "secondary full";
+    focusBtn.style.padding = "6px 10px";
+    focusBtn.style.fontSize = "11px";
+    focusBtn.style.minHeight = "34px";
+    focusBtn.style.margin = "6px 0";
+    focusBtn.textContent = "Spotlight Group";
+    focusBtn.addEventListener("click", () => {
+      const sel = document.getElementById("masterGroupSelect");
+      if (sel) sel.value = gid;
+      window.setModeratorSpotlightGroup?.(gid);
+      if (typeof handleMasterGroupChange === "function") handleMasterGroupChange();
+    });
+
+    let miniGrid = groupVideoGrids.get(gid);
+    if (!miniGrid) {
+      miniGrid = createGroupVideoGridElement(g);
+      groupVideoGrids.set(gid, miniGrid);
+    }
+    syncGroupTilesIntoGrid(gid, miniGrid);
+
+    body.appendChild(head);
+    body.appendChild(focusBtn);
+    body.appendChild(miniGrid);
+
+    details.appendChild(summary);
+    details.appendChild(body);
+    panel.appendChild(details);
+    compactGridEl.appendChild(panel);
+  });
+
+  updateModeratorMediaSummary();
+};
+
+function updateModeratorMediaSummary() {
+  const statusEl = document.getElementById("moderatorMediaStatus");
+  if (!statusEl) return;
+  const total = moderatorRooms.size;
+  if (!total) {
+    statusEl.textContent = "Connecting all 6 rooms…";
+    return;
+  }
+  let connectedCount = 0;
+  let participantCount = 0;
+  moderatorRooms.forEach(st => {
+    if (st.connectionStatus === "Connected") connectedCount += 1;
+    participantCount += st.tiles.size;
+  });
+  statusEl.textContent = `${connectedCount}/6 Rooms Live · ${participantCount} Student Tile${participantCount === 1 ? "" : "s"}`;
+}
+
+window.setModeratorSpotlightGroup = function(groupId) {
+  selectedSpotlightGroupId = String(groupId);
+  if (typeof syncMasterControlPanel === "function") {
+    syncMasterControlPanel();
+  }
+};
+
+window.updateModeratorSpotlightSpeaker = function(groupId, speakerName) {
+  const state = moderatorRooms.get(String(groupId));
+  if (!state) return;
+  state.currentSpeakerName = speakerName || "";
+  const grid = groupVideoGrids.get(String(groupId));
+  if (grid) syncGroupTilesIntoGrid(groupId, grid);
+};
+
+window.getModeratorGroupParticipants = function(groupId) {
+  const state = moderatorRooms.get(String(groupId));
+  if (!state || !state.room) return [];
+  const list = [];
+  state.room.remoteParticipants.forEach(p => {
+    if (String(p.identity || "").startsWith("moderator-")) return;
+    list.push({
+      identity: p.identity,
+      name: p.name || p.identity,
+      cameraOn: Boolean(p.isCameraEnabled),
+      micOn: Boolean(p.isMicrophoneEnabled)
+    });
+  });
+  return list;
+};
+
+async function connectModeratorToGroup(group) {
+  const gid = String(group.id);
+  const existing = moderatorRooms.get(gid);
+  if (existing && existing.room && existing.connectionStatus === "Connected") {
+    return existing.room;
+  }
+
+  let grid = groupVideoGrids.get(gid);
+  if (!grid) {
+    grid = createGroupVideoGridElement(group);
+    groupVideoGrids.set(gid, grid);
+  }
+
+  const roomState = existing || {
+    groupId: gid,
+    groupName: group.group_name || "Group",
+    room: null,
+    tiles: new Map(),
+    graceTimers: new Map(),
+    initialSyncComplete: false,
+    seenParticipants: new Set(),
+    connectionStatus: "Connecting",
+    currentSpeakerName: ""
+  };
+
+  if (roomState.room) {
+    try { await roomState.room.disconnect(); } catch (_) {}
+  }
+  roomState.initialSyncComplete = false;
+  roomState.connectionStatus = "Connecting";
+  moderatorRooms.set(gid, roomState);
+
+  const identity = "moderator-" + gid + "-" + crypto.randomUUID();
+  const result = await tokenSource.fetch({
+    roomName: liveKitRoomName(gid),
+    participantIdentity: identity,
+    participantName: "Moderator"
+  });
+
+  if (
+    result.serverUrl &&
+    result.serverUrl.replace(/\/+$/, "") !== LIVEKIT_SERVER_URL.replace(/\/+$/, "")
+  ) {
+    throw new Error("The token server returned a different LiveKit URL.");
+  }
+
+  const lkRoom = new Room({ adaptiveStream: true, dynacast: true });
+  roomState.room = lkRoom;
+
+  lkRoom.on(RoomEvent.ParticipantConnected, participant => {
+    if (String(participant.identity || "").startsWith("moderator-")) return;
+    const graceTimer = roomState.graceTimers.get(participant.identity);
+    if (graceTimer) {
+      clearTimeout(graceTimer);
+      roomState.graceTimers.delete(participant.identity);
+    }
+
+    const tile = getParticipantTile(participant, false, grid, roomState.tiles);
+    updateTileStatusBadges(tile, participant, { connectionStatus: "Connected" });
+    syncGroupTilesIntoGrid(gid, grid);
+
+    const pKey = String(participant.identity || "");
+    const isNew = !roomState.seenParticipants.has(pKey);
+    roomState.seenParticipants.add(pKey);
+
+    if (roomState.initialSyncComplete && isNew) {
+      window.notifyModeratorParticipantJoin?.(participant.name || participant.identity, roomState.groupName);
+    }
+    updateModeratorMediaSummary();
+    if (typeof syncMasterControlPanel === "function") syncMasterControlPanel();
+  });
+
+  lkRoom.on(RoomEvent.TrackSubscribed, (track, publication, participant) => {
+    if (String(participant.identity || "").startsWith("moderator-")) return;
+    addParticipantTrack(track, participant, false, grid, roomState.tiles);
+    syncGroupTilesIntoGrid(gid, grid);
+    updateTileStatusBadges(roomState.tiles.get(participant.identity), participant, {
+      cameraOn: track.kind === Track.Kind.Video ? true : undefined,
+      microphoneOn: track.kind === Track.Kind.Audio ? true : undefined,
+      connectionStatus: "Connected"
+    });
+    if (typeof syncMasterControlPanel === "function") syncMasterControlPanel();
+  });
+
+  lkRoom.on(RoomEvent.TrackUnsubscribed, (track, publication, participant) => {
+    removeParticipantTrack(track, participant, false, roomState.tiles);
+    if (typeof syncMasterControlPanel === "function") syncMasterControlPanel();
+  });
+
+  lkRoom.on(RoomEvent.TrackMuted, (publication, participant) => {
+    const tile = roomState.tiles.get(participant.identity);
+    if (tile) {
+      updateTileStatusBadges(tile, participant, {
+        cameraOn: publication.kind === Track.Kind.Video ? false : undefined,
+        microphoneOn: publication.kind === Track.Kind.Audio ? false : undefined
+      });
+    }
+    if (typeof syncMasterControlPanel === "function") syncMasterControlPanel();
+  });
+
+  lkRoom.on(RoomEvent.TrackUnmuted, (publication, participant) => {
+    const tile = roomState.tiles.get(participant.identity);
+    if (tile) {
+      updateTileStatusBadges(tile, participant, {
+        cameraOn: publication.kind === Track.Kind.Video ? true : undefined,
+        microphoneOn: publication.kind === Track.Kind.Audio ? true : undefined
+      });
+    }
+    if (typeof syncMasterControlPanel === "function") syncMasterControlPanel();
+  });
+
+  lkRoom.on(RoomEvent.ActiveSpeakersChanged, speakers => {
+    const activeIds = new Set(speakers.map(s => s.identity));
+    roomState.tiles.forEach((tile, id) => {
+      tile.classList.toggle("speaking", activeIds.has(id));
+    });
+  });
+
+  lkRoom.on(RoomEvent.ParticipantDisconnected, participant => {
+    const id = participant.identity;
+    const tile = roomState.tiles.get(id);
+    if (tile) {
+      updateTileStatusBadges(tile, participant, {
+        connectionStatus: "Disconnected",
+        graceDisconnected: true
+      });
+    }
+    if (roomState.graceTimers.has(id)) clearTimeout(roomState.graceTimers.get(id));
+    const timer = setTimeout(() => {
+      roomState.graceTimers.delete(id);
+      removeParticipantTile(id, roomState.tiles);
+      syncGroupTilesIntoGrid(gid, grid);
+      updateModeratorMediaSummary();
+      if (typeof syncMasterControlPanel === "function") syncMasterControlPanel();
+    }, 6000);
+    roomState.graceTimers.set(id, timer);
+  });
+
+  lkRoom.on(RoomEvent.Disconnected, () => {
+    roomState.connectionStatus = "Disconnected";
+    roomState.initialSyncComplete = false;
+    updateModeratorMediaSummary();
+    if (typeof renderVideoDashboardLayout === "function") renderVideoDashboardLayout();
+  });
+
+  await lkRoom.connect(LIVEKIT_SERVER_URL, result.participantToken);
+  roomState.connectionStatus = "Connected";
+
+  lkRoom.remoteParticipants.forEach(participant => {
+    if (String(participant.identity || "").startsWith("moderator-")) return;
+    roomState.seenParticipants.add(String(participant.identity || ""));
+    const tile = getParticipantTile(participant, false, grid, roomState.tiles);
+    updateTileStatusBadges(tile, participant, { connectionStatus: "Connected" });
+    participant.trackPublications.forEach(pub => {
+      if (pub.isSubscribed && pub.track) {
+        addParticipantTrack(pub.track, participant, false, grid, roomState.tiles);
+      }
+    });
+  });
+
+  syncGroupTilesIntoGrid(gid, grid);
+  roomState.initialSyncComplete = true;
+  updateModeratorMediaSummary();
+  if (typeof renderVideoDashboardLayout === "function") renderVideoDashboardLayout();
+  return lkRoom;
+}
+
+window.connectModeratorToAllGroups = async function(groups) {
+  const targetGroups = Array.isArray(groups) && groups.length
+    ? groups
+    : GROUPS.map((g, i) => ({ id: String(i + 1), group_name: g.name }));
+
+  await Promise.all(targetGroups.map(group =>
+    connectModeratorToGroup(group).catch(error => {
+      console.error("Could not connect to group:", group.group_name, error);
+    })
+  ));
+  updateModeratorMediaSummary();
+  if (typeof renderVideoDashboardLayout === "function") renderVideoDashboardLayout();
+};
+
+/* STUDENT JOIN & MANUAL CAMERA/MICROPHONE CONTROLS */
+window.joinStudentVideoOnly = async function() {
+  try {
+    if (!window.crownCurrentGroupId) throw new Error("Join your group room first.");
+    await connectStudentLiveKit(window.crownCurrentGroupId);
+  } catch (error) {
+    liveKitStatus(error.message);
+  }
+};
+
+window.toggleStudentCamera = async function() {
+  try {
+    if (!window.crownCurrentGroupId) throw new Error("Join your group room first.");
+    if (!liveKitRoom || liveKitRole !== "student") {
+      await connectStudentLiveKit(window.crownCurrentGroupId);
+    }
+
+    const targetState = !liveKitCameraOn;
+    await liveKitRoom.localParticipant.setCameraEnabled(targetState);
+    liveKitCameraOn = targetState;
+
+    const publication = liveKitRoom.localParticipant.getTrackPublication(Track.Source.Camera);
+    if (liveKitCameraOn && publication?.track) {
+      addParticipantTrack(publication.track, liveKitRoom.localParticipant, true);
+    } else if (publication?.track) {
+      removeParticipantTrack(publication.track, liveKitRoom.localParticipant, true);
+    }
+
+    syncStudentControlsUI();
+    liveKitStatus("Connected to group video room.");
+  } catch (error) {
+    liveKitCameraOn = false;
+    syncStudentControlsUI();
+    liveKitStatus(error.message);
+    alert(error.message);
+  }
+};
+
+window.toggleStudentMic = async function() {
+  try {
+    if (!window.crownCurrentGroupId) throw new Error("Join your group room first.");
+    if (!liveKitRoom || liveKitRole !== "student") {
+      await connectStudentLiveKit(window.crownCurrentGroupId);
+    }
+
+    const targetState = !liveKitMicOn;
+    await liveKitRoom.localParticipant.setMicrophoneEnabled(targetState);
+    liveKitMicOn = targetState;
+
+    syncStudentControlsUI();
+    liveKitStatus("Connected to group video room.");
+  } catch (error) {
+    liveKitMicOn = false;
+    syncStudentControlsUI();
+    liveKitStatus(error.message);
+    alert(error.message);
+  }
+};
+
+window.disconnectModeratorLiveKit = async function() {
+  await disconnectAllModeratorRooms();
+  const activeGrid = document.getElementById("activeGroupVideoGrid");
+  const compactGrid = document.getElementById("compactGroupVideoGrid");
+  if (activeGrid) activeGrid.innerHTML = "";
+  if (compactGrid) compactGrid.innerHTML = "";
+  const status = document.getElementById("moderatorMediaStatus");
+  if (status) status.textContent = "Disconnected from group video rooms.";
+};
+
+window.disconnectCurrentLiveKit = async function() {
+  await disconnectLiveKit();
+};
+
+window.addEventListener("pagehide", () => {
+  disconnectLiveKit();
+});
+</script>
+</body>
+</html>
